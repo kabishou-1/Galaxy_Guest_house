@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>欢迎光临银河宾馆 | Galaxy Guest House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap" rel="stylesheet">
+    <meta name="description" content="Galaxy Guest House - Best budget hostel in Chungking Mansions since 2008">
+    
+    <!-- 移除旧脚本，保持纯净 -->
+    <script>
+        function ssh() { window.focus(); }
+        window.defaultStatus = "Welcome to Galaxy Guest House - safe, clean, affordable.";
+        /* --- 留言板气泡动画脚本 --- */
+        document.addEventListener('DOMContentLoaded', function() {
+            const entries = document.querySelectorAll('.gb-entry');
+            if(entries.length > 0) {
+                entries[0].classList.add('animated', 'flipInX');
+                let index = 0;
+                const interval = setInterval(function() {
+                    if (index < entries.length - 1) {
+                        entries[index].classList.remove('animated', 'flipInX');
+                        index++;
+                        entries[index].classList.add('animated', 'flipInX');
+                    } else {
+                        entries[index].classList.remove('animated', 'flipInX');
+                        clearInterval(interval);
+                    }
+                }, 400);
+            }
+        });
+    </script>
+    
+    <!-- 引入 Impact 字体风格支持 (可选，这里直接用系统字体栈) -->
+    
+    <style>
+        /* --- 核心复古样式 --- */
+        body {
+            background-color: #EBC5EA;
+            color: #800080;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* 链接样式：经典的蓝-紫-红 */
+        a:link { color: #000080; }
+        a:visited { color: #000080; }
+        a:active { color: #000080; }
+        a:hover { color: #FF0000; cursor: pointer; }
+
+        /* 页面容器 */
+        .page-container {
+        width: 900px;
+        margin: 0 auto;
+        background-color: #EBC5EA;
+        position: relative;
+        z-index: 1;
+        /* 关键修改：启用 Flex 布局，并允许换行 */
+        display: flex;
+        flex-wrap: wrap; 
+        /* 关键修改：align-items: stretch 让左右两栏自动等高 */
+        align-items: stretch; 
+        }
+
+        /* 顶部区域 */
+        .top-section {
+         width: 100%;
+         height: auto;
+        /* 保持原有的装饰样式 */
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        border-bottom: 4px ridge #808080;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        box-shadow: inset 0 -2px 0 #fff, inset 0 -4px 0 #4f4f4f;
+        background-color: #EBC5EA;
+        }
+
+        /* 语言切换：右上角绝对定位 */
+        .lang-switch {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 12px;
+            border: 2px ridge #fff;
+            padding: 2px;
+            background: #c0c0c0;
+            color: #000000;
+        }
+        .lang-btn { cursor: pointer; padding: 2px 8px; border-radius: 2px; }
+        .lang-btn.active { color: #fff !important; background: #000080 !important; }
+        .lang-btn:hover { color: #fff; background: #FF0000; }
+        .lang-zh-HK { font-family: "MingLiU", "細明體", sans-serif; }
+
+        /* 左侧菜单区域 */
+        .menu-section {
+            /* 移除 float: left */
+            float: none; 
+            /* 保持原有宽度和装饰 */
+            width: 220px;
+            margin-left: 10px;
+            border-right: 4px ridge #808080;
+            padding-right: 10px;
+            font-size: 16px;
+            box-shadow: inset -2px 0 0 #fff, inset -4px 0 0 #4f4f4f;
+            background-color: #EBC5EA;
+            
+            /* 内部保持垂直排列 */
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        /* 菜单表格样式 */
+        .menu-section table { width: 100%; border-collapse: collapse; }
+        .menu-section td { padding: 4px 0; text-align: left; }
+        .menu-section a { text-align: left; display: inline-block; }
+        .menu-section img { vertical-align: middle; margin-right: 5px; }
+
+        /* 侧边栏小标题 */
+        .sidebar-header {
+            font-weight: bold;
+            text-decoration: underline;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            display: block;
+            color: #000;
+        }
+
+        /* 主内容区域 */
+/* 主內容區域 */
+.main-section {
+    /* 移除 float: left */
+    float: none;
+    /* 關鍵修改：flex: 1 自動占據剩餘寬度 */
+    flex: 1;
+    width: 0; /* 防止內容過寬撐破佈局 */
+    margin-left: 0;
+    padding-left: 20px;
+    padding-right: 10px;
+    text-align: left;
+    font-size: 18px;
+    padding-bottom: 200px; /* 核心：主容器底部添加200px空白 */
+}
+
+.clearfix {
+    display: none;
+}
+
+        /* 常用元素样式 */
+        hr { border: 1px solid #800080; margin: 10px 0; }
+        .clearfix { clear: both; }
+        
+        /* 标题样式 */
+        h2 { 
+            background-color: #000080; 
+            color: #fff; 
+            font-size: 18px; 
+            padding: 2px 5px; 
+            font-family: Arial, sans-serif;
+        }
+        h3 {
+            color: #800000;
+            border-bottom: 1px dashed #800000;
+            font-size: 16px;
+        }
+        h2.like-h3 { background-color: transparent; color: #800000; font-size: 16px; padding: 0; border-bottom: 1px dashed #800000; font-family: inherit; }
+        #page-about h2.like-h3 { font-size: 18px; }
+
+        /* Logo 样式 (Impact + 硬阴影) */
+        .logo-text {
+            font-family: Impact, "Arial Black", "Arial Bold", Gadget, sans-serif;
+            color: red; 
+            text-align: center;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            margin: 0 10px 40px;
+            text-shadow: 4px 4px 0px #000000; 
+            letter-spacing: 1px;
+        }
+        .logo-line-1, .logo-line-2 {
+            font-size: 72px;
+            line-height: 1;
+            font-weight: normal;
+            padding: 0 10px;
+        }
+        .swoosh-icon { height: 70px; width: auto; }
+
+        /* 留言板样式 */
+        .guestbook-entry {
+            border: 1px solid #808080;
+            background: #E0FFFF;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .gb-meta { font-size: 12px; color: #666; border-bottom: 1px dotted #888; margin-bottom: 5px; }
+
+        /* 侧边栏新增板块样式 */
+        .side-title { font-weight: bold; text-decoration: underline; margin-top: 15px; margin-bottom: 5px; display: block; color: #000; text-align: left; font-size: 16px; }
+        .news-item { font-size: 14px; margin: 8px 0; padding: 5px; border-bottom: 1px dotted #800080; }
+        .news-date { color: #000080; font-weight: bold; }
+        .surrounding-box { text-align: center; margin: 10px 0; }
+        .surrounding-btn { background-color: #800080; color: #00FFFF; border: 2px ridge #808080; padding: 3px 8px; font-size: 12px; cursor: pointer; margin-top: 5px; }
+        .contact-info { font-size: 14px; text-align: center; line-height: 1.5; }
+        .email-btn { background-color: red; color: white; border: 1px solid #000; padding: 4px 10px; font-size: 14px; cursor: pointer; margin-top: 8px; }
+
+        /* 隐藏类，用于JS切换显示 */
+        .content-block { display: none; }
+        .content-block.active { display: block; }
+        
+        /* 移动端适配 Logo */
+        @media (max-width: 700px) {
+            .logo-text { flex-direction: column; }
+        }
+
+        /* --- 新增：侧边栏复古样式 --- */
+        .retro-border-box { border: 2px solid #fff; border-top-color: #ffffff; border-left-color: #ffffff; border-right-color: #808080; border-bottom-color: #808080; background-color: #E0FFFF; padding: 6px; margin-bottom: 12px; font-size: 12px; }
+        .news-box-inner { border: 1px inset #808080; padding: 4px; background-color: #fff; max-height: 150px; overflow-y: auto; }
+        .red-crystal-btn { background: #ff0000; border: 2px outset #ffcccc; color: white; font-weight: bold; cursor: pointer; font-size: 12px; padding: 2px 8px; display: inline-flex; align-items: center; justify-content: center; }
+        .red-crystal-btn:active { border-style: inset; }
+        .menu-gif-placeholder { width: 24px; height: 24px; vertical-align: middle; margin-right: 4px; border: 0; }
+        /* 语言字体类 */
+        .content-en { font-family: Arial, sans-serif; }
+        .content-zh-CN { font-family: "SimHei", "黑体", sans-serif; }
+        .content-zh-HK { font-family: "MingLiU", "細明體", sans-serif; }
+
+        /* --- 侧边栏 Logo 专用样式 --- */
+        .sidebar-logo-container {
+            padding: 10px 5px;
+            margin-bottom: 10px;
+            border-bottom: 2px ridge #808080;
+            background-color: #EBC5EA;
+            overflow: hidden;
+        }
+
+        .galaxy-logotype-sm {
+            display: flex;
+            align-items: flex-start;
+            line-height: 1;
+            color: #000080;
+            text-shadow: 2px 2px 0px #FFFFFF;
+        }
+
+        /* 巨大的首字母 G (缩小版) */
+        .big-cap-sm {
+            font-family: Impact, "Arial Black", sans-serif;
+            font-size: 60px;
+            line-height: 0.8;
+            margin-right: -2px;
+        }
+
+        /* 英文部分 */
+        .rest-text-group-sm {
+            display: flex;
+            flex-direction: column;
+            margin-left: 3px;
+            padding-top: 6px;
+        }
+
+        .english-text-sm {
+            font-family: Impact, "Arial Black", sans-serif;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        /* 中文部分 */
+        .chinese-text-sm {
+            font-family: "SimSun", "宋体", "PMingLiU", serif;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-top: 2px;
+            border-top: 2px solid #000080;
+            text-align: justify;
+            text-align-last: justify;
+            color: #000080;
+        }
+
+        /* --- 侧边栏装饰专用样式 (紧贴主容器版) --- */
+        .side-decoration {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+            z-index: 0;
+            padding-top: 20px;
+            pointer-events: none;
+            transform: translateY(50px);
+        }
+
+        /* 左侧栏位置：以屏幕中心为基准，向左偏移到主容器边缘外侧 */
+        .side-left {
+            left: 50%;
+            margin-left: -780px; /* 450 + 360 + 10 */
+        }
+
+        /* 右侧栏位置：以屏幕中心为基准，向右偏移到主容器边缘外侧 */
+        .side-right {
+            left: 50%;
+            margin-left: 420px; /* 450 + 10 */
+        }
+
+        .side-decoration img {
+            width: 240px;
+            height: auto;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            filter: drop-shadow(1.25px 1.25px 0px rgba(0,0,0,0.4));
+        }
+
+        @media (max-width: 1300px) {
+            .side-decoration { display: none; }
+        }
+
+        /* --- 迷你金属名片 (侧边栏专用版) --- */
+        .mini-card {
+            background-color: #f9e8f9;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            border: 3px ridge #a890b0;
+            padding: 10px 5px;
+            margin-bottom: 8px;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.5);
+            text-align: center;
+        }
+
+        /* 金属文字特效 - 通用类 */
+        .metal-text-mini {
+            background: linear-gradient(180deg, #555555 0%, #ffffff 48%, #8a7a9a 50%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-stroke: 0.5px #4a4a4a;
+            filter: drop-shadow(1px 1px 0px #000000);
+        }
+
+        /* 中文标题：宋体粗体 */
+        .cn-title-mini {
+            font-family: "SimSun", "宋体", "MingLiU", serif;
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        /* 英文标题：Uncial Antiqua */
+        .en-title-mini {
+            font-family: 'Uncial Antiqua', cursive;
+            font-size: 16px;
+            margin-bottom: 8px;
+            line-height: 1.1;
+            text-transform: capitalize;
+        }
+
+        /* 分割线 */
+        .divider-mini {
+            width: 90%;
+            height: 1px;
+            background-color: #800080;
+            border-bottom: 1px solid #fff;
+            margin: 5px auto;
+        }
+
+        /* 地址与联系信息：Times New Roman */
+        .info-mini {
+            font-family: "Times New Roman", serif;
+            font-size: 13px;
+            line-height: 1.3;
+            color: #000;
+            font-weight: bold;
+            text-shadow: 0px 1px 0px rgba(255,255,255,0.6);
+            margin-top: 5px;
+        }
+
+        /* 英文地址全大写 */
+        .addr-en-mini {
+            font-size: 11px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 2px;
+            opacity: 0.8;
+        }
+        /* --- 留言板嵌入样式 --- */
+        .guestbook-container {
+            font-family: inherit;
+            width: 100%;
+            height: 1200px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 0 5px;
+        }
+        .guestbook-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: #483D8B transparent;
+        }
+        .guestbook-list::-webkit-scrollbar { width: 8px; }
+        .guestbook-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); }
+        .guestbook-list::-webkit-scrollbar-thumb { background-color: #483D8B; border-radius: 4px; border: 1px solid #fff; }
+
+        /* =============================================== */
+        /* 新版留言板样式 - 参考自 Arbaoui Mehdi 气泡风格 */
+        /* =============================================== */
+
+        /* 引入动画关键帧 */
+        @keyframes flipInX {
+            0% { transform: perspective(400px) rotateX(90deg) scaleX(0.9775); opacity: 0; }
+            30% { transform: perspective(400px) rotateX(-10deg) scaleX(0.9775); }
+            70% { transform: perspective(400px) rotateX(10deg) scaleX(0.9775); }
+            100% { transform: perspective(400px) rotateX(0deg) scaleX(0.9775); opacity: 1; }
+        }
+
+        .animated {
+            animation-duration: 1s;
+            animation-fill-mode: both;
+        }
+
+        .flipInX {
+            animation-name: flipInX;
+        }
+
+        /* 留言条目容器 (气泡本体) */
+        #page-guestbook .gb-entry {
+            position: relative;
+            margin-bottom: 0px;
+            padding: 15px 25px;
+            display: inline-block;
+            align-self: flex-start;
+            transform: scaleX(0.9775);
+            transform-origin: left top;
+            border-radius: 10px;
+            border-width: 1px 4px 4px 3px;
+            border-style: solid;
+            border-color: #c8c7b4;
+            background-color: #ece5bd;
+            background-image: -webkit-linear-gradient(0deg, transparent 11px, #dbada9 0, #dbada9 14px, transparent 12px),
+                              -webkit-linear-gradient(#e1dab0 0.1em, transparent 0.1em);
+            background-image: linear-gradient(0deg, transparent 18px, #dbada9 0, #dbada9 20px, transparent 19px),
+                              linear-gradient(#e1dab0 0.1em, transparent 0.1em);
+            background-size: 100% 10px;
+            color: #333;
+        }
+
+        #page-guestbook .guestbook-list { gap: 20px; }
+
+        /* --- 嵌入式控制面板风格 (自适应高度) --- */
+        .booking-terminal {
+            background-color: #D4D0C8;
+            border: 3px outset #FFFFFF;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.1), 4px 4px 0px rgba(0,0,0,0.1);
+            width: 95%;
+            margin: 10px auto;
+            font-family: 'Tahoma', 'SimSun', sans-serif;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+        .terminal-body {
+            border: 2px groove #E0E0E0;
+            padding: 15px;
+            background-color: #D4D0C8;
+        }
+        .alert-bar {
+            background-color: #FFFFE0;
+            border: 1px inset #ACA899;
+            color: #CC0000;
+            font-size: 12px;
+            padding: 6px 10px;
+            margin-bottom: 15px;
+            font-family: Tahoma, sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .retro-input {
+            width: 95%;
+            border: 2px inset #FFFFFF;
+            background-color: #FFF;
+            color: #000;
+            padding: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.2;
+        }
+        .retro-input:focus { background-color: #E6F5FF; outline: 1px dotted #000080; }
+        .form-label { font-weight: bold; color: #404040; font-size: 12px; font-family: Tahoma, sans-serif; padding-right: 8px; }
+        .action-bar {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #A0A0A0;
+            border-bottom: 1px solid #FFFFFF;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .btn-classic {
+            background-color: #D4D0C8;
+            border: 2px outset #FFFFFF;
+            color: #000;
+            font-size: 12px;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-family: Tahoma, sans-serif;
+        }
+        .btn-classic:active { border-style: inset; transform: translate(1px, 1px); }
+        .btn-primary { font-weight: bold; color: #000080; }
+
+        /* --- 气泡小尾巴 (三角形) --- */
+        /* 气泡尾巴已移除，保留复古纸张风格 */
+        
+        /* 修正旋转角度导致的问题，重新定义左侧尾巴 */
+        
+
+        /* --- 双数楼层：尾巴在右边 (模拟对话感) --- */
+        
+
+        /* 右侧尾巴定位 */
+        
+        
+        /* 修复内部文字的样式适配 */
+        #page-guestbook .gb-header {
+            border-bottom: 1px dashed #834202;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.0em;
+        }
+        
+        #page-guestbook .gb-name {
+            font-size: 1.2em;
+            color: #75280c;
+            font-weight: bold;
+        }
+        
+        #page-guestbook .gb-date {
+            color: #888;
+            font-size: 0.9em;
+            font-family: "Courier New", monospace;
+        }
+
+        #page-guestbook .gb-original, #page-guestbook .gb-translated-content {
+            line-height: 1.7em;
+        }
+
+        #page-guestbook .gb-trans-divider {
+             color: #834202;
+             opacity: 0.6;
+             display: flex;
+             align-items: center;
+             gap: 5px;
+             font-size: 0.75em;
+             font-weight: bold;
+             margin: 5px 0;
+             cursor: help;
+        }
+        #page-guestbook .gb-trans-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #834202;
+        }
+        #page-guestbook .gb-translated-content, #page-guestbook .gb-content-simple { color: #000; font-weight: normal; font-size: 1em; margin-top: 5px; margin-bottom: 5px; }
+        .gb-post-form { background-color: rgba(255, 255, 255, 0.4); border-top: 2px ridge #483D8B; padding: 10px; margin-top: 5px; flex-shrink: 0; }
+        .gb-form-title { font-weight: bold; color: #483D8B; font-size: 0.9em; margin-bottom: 5px; }
+        .gb-input-row { margin-bottom: 5px; }
+        .gb-input, .gb-textarea { width: 100%; box-sizing: border-box; border: 2px inset #ccc; background-color: #fff; font-family: "Courier New", monospace; font-size: 0.9em; padding: 3px; color: #333; }
+        /* 留言板发送按钮样式 */
+        #guestbook-submit {
+            margin-top: 10px;
+            padding: 6px 20px;
+            background: #000080;
+            color: #fff;
+            border: 3px ridge #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+            font-family: Arial, sans-serif;
+        }
+        /* 按钮hover效果（匹配网站链接hover红色） */
+        #guestbook-submit:hover {
+            background: #FF0000;
+            color: #fff;
+            border-color: #808080;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+        }
+        /* 按钮点击按下效果 */
+        #guestbook-submit:active {
+            border-style: inset;
+            box-shadow: none;
+        }
+        .gb-textarea { resize: none; height: 60px; }
+        .gb-submit-btn { float: right; background-color: #d4d0c8; border: 2px outset #fff; border-right-color: #404040; border-bottom-color: #404040; color: #000; padding: 2px 10px; cursor: pointer; font-size: 0.9em; font-family: inherit; }
+        .gb-submit-btn:active { border-style: inset; padding: 3px 9px 1px 11px; }
+        .clearfix::after { content: ""; display: block; clear: both; }
+        .about-card { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; margin-bottom: 30px; }
+        .about-card .card-frame { width: 450px; height: 262.5px; margin: 0 auto; }
+        .about-card .card-frame iframe { width: 600px; height: 350px; transform: scale(0.75); transform-origin: top left; border: 0; box-shadow: none; background: transparent; display: block; }
+        #page-about .gb-entry > h2.like-h3 + .gb-trans-divider::after { display: none; }
+        #page-about .gb-entry { background-color: transparent; border: none; box-shadow: none; padding: 8px; }
+        #page-about .about-card { margin-bottom: 16px; gap: 6px; }
+        #page-about .gb-trans-divider { margin: 4px 0; }
+        #page-about p { margin: 6px 0; line-height: 1.45; }
+        #page-about ul { margin: 6px 0; }
+
+        /* --- 新闻公告栏专用样式 (v3.0 专业版) --- */
+        .news-widget-container {
+            background-color: #E0FFFF;
+            border: 2px solid #fff;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            padding: 4px; /* 减小内边距，给内容腾空间 */
+            margin-bottom: 15px;
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .news-content-area {
+            background-color: #fff;
+            border: 2px inset #ddd;
+            /* 改用 Arial 字体，清晰、标准、专业 */
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* 标题栏风格：深蓝底白字，像Windows标题栏 */
+        .news-title-bar {
+            background-color: #000080;
+            color: #fff;
+            padding: 8px 5px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+            border-bottom: 2px solid #000;
+        }
+
+        /* 内容容器 */
+        .news-body-container {
+            padding: 10px;
+        }
+
+        /* 日期：灰色小字 */
+        .news-meta-info {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 8px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 4px;
+        }
+
+        /* 英文正文 */
+        .news-text-en {
+            font-size: 13px;
+            color: #000;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        /* 分割线 */
+        .news-split-line {
+            height: 1px;
+            background-color: #ccc;
+            margin: 5px 0 10px 0;
+        }
+
+        /* 中文正文 */
+        .news-text-cn {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.5;
+            /* 中文依然推荐宋体或黑体，这里用系统默认，保证清晰 */
+            font-family: "SimSun", "宋体", sans-serif;
+        }
+
+        /* 底部控制栏：使用 Flexbox 防止换行 */
+        .news-controls {
+            margin-top: 5px;
+            background: #e0e0e0;
+            border: 1px solid #999;
+            padding: 4px 2px;
+            
+            /* 关键布局：强制一行显示 */
+            display: flex;
+            justify-content: space-between; /* 两端对齐，中间留空 */
+            align-items: center;            /* 垂直居中 */
+            white-space: nowrap;            /* 禁止文字换行 */
+            
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            user-select: none;
+        }
+
+        /* 按钮样式 */
+        .news-btn {
+            color: #000080;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 2px 8px; /* 减小左右内边距防止挤下去 */
+            border: 1px solid transparent;
+        }
+        .news-btn:hover {
+            background-color: #000080;
+            color: #fff;
+            border-color: #000;
+        }
+        .news-btn.disabled {
+            color: #999;
+            cursor: default;
+            pointer-events: none;
+        }
+        
+        /* --- Services 板块专用样式 --- */
+        /* 服务项目容器：模拟分组框 */
+        .service-group {
+            border: 2px groove #fff;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #f0f0f0; /* 浅灰底色，像系统界面 */
+            position: relative;
+        }
+
+        .service-legend {
+            font-family: "Arial Black", sans-serif;
+            font-size: 14px;
+            color: #000080;
+            background-color: #f0f0f0;
+            padding: 0 5px;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        /* WinXP 风格按钮 */
+        .xp-btn {
+            background: linear-gradient(to bottom, #f9f9f9 5%, #e3e3e3 100%);
+            background-color: #e3e3e3;
+            border: 1px solid #707070;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            padding: 6px 15px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: inset 1px 1px 0px #fff;
+        }
+        .xp-btn:active {
+            position: relative;
+            top: 1px;
+            box-shadow: inset 1px 1px 2px #aaa;
+        }
+        .xp-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        /* 网络列表区域 (默认隐藏) */
+        .network-list-box {
+            display: none; /* 初始隐藏 */
+            border: 2px inset #fff;
+            background-color: #fff;
+            margin-top: 10px;
+            padding: 5px;
+            height: 120px;
+            overflow-y: auto;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .network-item {
+            padding: 5px;
+            border-bottom: 1px dotted #ccc;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .network-item:hover {
+            background-color: #e6f5ff; /* XP 列表选中蓝 */
+            border: 1px solid #a8d8eb;
+        }
+        .signal-bars { color: #00cc00; font-weight: bold; }
+
+        /* 模拟 Windows 弹窗 (Modal) */
+        .xp-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .xp-window {
+            width: 350px;
+            background-color: #ECE9D8; /* XP 经典米色 */
+            border: 3px outset #fff;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+            font-family: Tahoma, sans-serif;
+            font-size: 11px;
+        }
+
+        .xp-title-bar {
+            background: linear-gradient(to right, #0058EE, #3A93FF); /* XP 蓝标题 */
+            color: white;
+            padding: 3px 5px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .xp-close-btn {
+            background-color: #D64531;
+            color: white;
+            border: 1px solid #fff;
+            width: 16px; height: 16px;
+            line-height: 14px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .xp-body {
+            padding: 15px;
+            color: #000;
+        }
+
+        .xp-input {
+            width: 95%;
+            border: 2px inset #fff;
+            padding: 3px;
+            margin: 5px 0 15px 0;
+        }
+        #page-services .gb-entry { background-color: transparent; border: none; box-shadow: none; padding: 8px; }
+        #page-services h2.like-h3 { font-size: 18px; }
+        #modal-galaxy .xp-window { width: 480px; }
+        .crystal-btn { background: linear-gradient(to bottom, #f0e6fa 5%, #d8c0f0 100%); background-color: #d8c0f0; border: 2px outset #fff; border-right-color: #7a6e80; border-bottom-color: #7a6e80; display: inline-flex; align-items: center; justify-content: center; color: #483D8B; font-family: Arial, sans-serif; font-weight: bold; font-size: 13px; padding: 6px 20px; text-decoration: none; cursor: pointer; box-shadow: 1px 1px 2px rgba(0,0,0,0.2); transition: all 0.1s; }
+        .crystal-btn:active { border-style: inset; transform: translateY(1px); }
+        .network-screen-frame { border: 2px inset #a890b0; background-color: #fff; padding: 2px; margin-top: 15px; display: none; }
+        .network-screen-frame .network-list-box { display: block; background-color: #fff; height: 130px; overflow-y: auto; font-family: Tahoma, Arial, sans-serif; font-size: 12px; scrollbar-width: thin; }
+        /* --- Location 页面专用样式修正 --- */
+        #page-location .gb-entry {  background-color: transparent;border: none;box-shadow: none;padding: 8px;margin-bottom: 20px;}
+        #page-location h2.like-h3 {font-size: 18px;border-bottom: 2px solid #800000; /* 加重线条强调位置 */}
+        .location-warning-box { border: 2px dashed red;background-color: #fff0f0;padding: 10px;margin-top: 10px;}
+    </style>
+</head>
+<body onload="ssh()">
+
+    <div class="side-decoration side-left">
+        <img src="images/ornamentalLogo.png" alt="Logo">
+        <img src="images/smallLogo.png" alt="Icon">
+        <img src="images/aboutUs.png" alt="About Us">
+        <img src="images/ornamentalLogo.png" alt="Logo">
+        <img src="images/smallLogo.png" alt="Icon">
+        <img src="images/aboutUs.png" alt="About Us">
+    </div>
+
+    <div class="side-decoration side-right">
+        <img src="images/ornamentalLogo.png" alt="Logo">
+        <img src="images/smallLogo.png" alt="Icon">
+        <img src="images/aboutUs.png" alt="About Us">
+        <img src="images/ornamentalLogo.png" alt="Logo">
+        <img src="images/smallLogo.png" alt="Icon">
+        <img src="images/aboutUs.png" alt="About Us">
+    </div>
+
+    <div class="page-container">
+
+        <!-- Top区域 -->
+        <div class="top-section">
+            <div class="lang-switch">
+                <button id="settings-btn" style="width:20px;height:20px;border:none;background:transparent;cursor:pointer;vertical-align:middle;margin-right:4px;" title="设置">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                        <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                    </svg>
+                </button>
+                <span class="lang-btn" data-lang="zh-HK">[繁體]</span> |
+                <span class="lang-btn active" data-lang="zh-CN">[简体]</span>
+            </div>
+
+            <img src="images/welcom.png" alt="Welcome" style="margin: 0; vertical-align: middle; width: 216px; height: auto; align-self: flex-end; transform: translateY(-50px);">
+
+            <a href="logoTwoPointZero.html" title="Galaxy Guest House Card">
+                <img src="images/logo.png" alt="Galaxy Guest House Logo" style="height: 350px; width: auto; margin: 0; vertical-align: middle;">
+            </a>
+
+            <img src="images/welcom.png" alt="Welcome" style="margin: 0; vertical-align: middle; width: 216px; height: auto; align-self: flex-end; transform: translateY(-50px);">
+        </div>
+
+        <!-- 左侧菜单区域 (整合了原本 index.html 的所有导航) -->
+        <div class="menu-section">
+            <div class="sidebar-logo-container">
+                <div class="galaxy-logotype-sm">
+                    <div class="rest-text-group-sm">
+                        <img src="images/logo.png" alt="银河宾馆Logo" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+                    </div>
+                </div>
+            </div>
+            <span class="sidebar-header">Main Menu</span>
+            <table cellpadding="2">
+                <tr>
+                    <td>
+                        <a href="#about" onclick="showPage('about')">
+                            <img src="images/home.png" class="menu-gif-placeholder" title="Home"> About Us (<span class="lang-zh-CN">关于我们</span><span class="lang-zh-HK" style="display:none;">關於我們</span>)
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="#services" onclick="showPage('services')">
+                            <img src="images/services.png" class="menu-gif-placeholder" title="Services"> Services (<span class="lang-zh-CN">服务设施</span><span class="lang-zh-HK" style="display:none;">服務設施</span>)
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="#location" onclick="showPage('location')">
+                            <img src="images/location.png" class="menu-gif-placeholder" title="Location"> Location (<span class="lang-zh-CN">位置交通</span><span class="lang-zh-HK" style="display:none;">位置交通</span>)
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="#booking" onclick="showPage('booking')">
+                            <img src="images/booking.png" class="menu-gif-placeholder" title="Booking"> Booking (<span class="lang-zh-CN">预订</span><span class="lang-zh-HK" style="display:none;">預訂</span>)
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="#visa" onclick="showPage('visa')">
+                            <img src="images/visa.png" class="menu-gif-placeholder" title="Visa Service"> Visa Service (<span class="lang-zh-CN">签证</span><span class="lang-zh-HK" style="display:none;">簽證</span>)
+                        </a>
+                    </td>
+                </tr>
+            </table>
+            
+            
+            <span class="sidebar-header">Interaction</span>
+            <table cellpadding="2">
+                <tr>
+                    <td>
+                        <a href="#guestbook" onclick="showPage('guestbook')">
+                            <img src="images/guestbook.png" class="menu-gif-placeholder" title="Guestbook"> Guestbook (<span class="lang-zh-CN">留言板</span><span class="lang-zh-HK" style="display:none;">留言板</span>)
+                        </a>
+                    </td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 15px;">
+                <div class="side-title">Latest News</div>
+                <div class="news-widget-container">
+                    <div class="news-content-area" id="news-display">
+                        Loading updates...
+                    </div>
+                    
+                    <div class="news-controls">
+                        <a class="news-btn" id="btn-prev-news" onclick="changeNews(-1)">[ &lt; Prev ]</a>
+                        <span id="news-page-indicator" style="margin: 0 5px;">1/2</span>
+                        <a class="news-btn" id="btn-next-news" onclick="changeNews(1)">[ Next &gt; ]</a>
+                    </div>
+                </div>
+
+                <div class="side-title">Surrounding</div>
+                <div class="retro-border-box" style="text-align: center;">
+                    <img src="images/phoneCardAd.png" style="max-width: 100%; height: auto; display: block; margin-bottom: 5px; border: 1px solid #000;" alt="电话卡广告">
+                    <button style="font-size: 12px; cursor: pointer;" onclick="window.location.href='瀑布流广告页/masonryAds.html'">[点击跳转页面]</button>
+                </div>
+
+                <div class="side-title">Contact Us</div>
+                <div class="retro-border-box" style="text-align: center; padding: 5px;">
+                    <div class="mini-card">
+                        <div class="cn-title-mini metal-text-mini">銀 河 賓 館</div>
+                        <div class="en-title-mini metal-text-mini">Galaxy Guest House</div>
+                        <div class="divider-mini"></div>
+                        <div class="info-mini">
+                            香港尖沙咀彌敦道45A號<br>環球大廈C座17樓
+                            <span class="addr-en-mini">
+                                17/F, Blk C, Global Mansions,<br>
+                                45A Nathan Rd, TST, HK
+                            </span>
+                        </div>
+                        <div class="info-mini" style="margin-top: 8px; color: #000080;">
+                            TEL: (852) 2345 6789<br>
+                            FAX: (852) 2345 6780
+                        </div>
+                    </div>
+                    <button class="red-crystal-btn" onclick="window.location.href='邮箱发送页面.html'" style="width: 100%; margin-top: 5px;">
+                        <img src="https://placehold.co/12x12/ffffff/red?text=%40" style="margin-right:3px;" alt="email icon"> 发送邮件
+                    </button>
+                </div>
+                <div style="text-align: right; margin-top: 5px;">
+                    <a href="#" title="Admin Login" onclick="adminLogin()" style="font-size: 9px; color: #aaa; text-decoration: none;">[Admin]</a>
+                </div>
+            </div>
+
+            <hr>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-section" id="main-content">
+            
+            <!-- 1. 首页 (Home) -->
+            <div id="page-home" class="content-block">
+                
+
+                <h2 class="like-h3">Welcome to Galaxy (<span class="lang-zh-CN">欢迎光临</span><span class="lang-zh-HK" style="display:none;">歡迎光臨</span>)</h2>
+                <p>
+                    <img src="https://placehold.co/180x120/483D8B/ffffff?text=Lobby+Photo" align="right" hspace="10" vspace="5" border="2" style="border-color: #000;">
+                    Located in the heart of Tsim Sha Tsui, <b>Galaxy Guest House</b> offers a clean, affordable, and retro space travel experience since 2008. Elite Tickets caters for both groups and individuals and prides itself on offering all its clients a personal and quality service.
+                </p>    
+                
+                <h3>Why Choose Us?</h3>
+                <ul>
+                    <li>Free High-Speed Wi-Fi (56k modem upgraded!)</li>
+                    <li>24h Hot Water Shower</li>
+                    <li>Safe luggage storage</li>
+                    <li>Friendly staff speaking English/Chinese</li>
+                </ul>
+
+                <p align="center">
+                    <font color="red" size="4"><b>SPECIAL OFFER: $150 HKD / Night!</b></font>
+                </p>
+
+                <p><i>Last update: 2008-05-01</i></p>
+                <hr>
+            </div>
+
+            <!-- 2. 服务设施 (Services) -->
+            <div id="page-services" class="content-block">
+                <h2>Services (服务设施)</h2>
+                <div class="gb-entry">
+                    <h2 class="like-h3">Internet & Wi-Fi (网络与Wi-Fi)</h2>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 10px;">
+                        <img src="images/wifiScratchCard.jpg" alt="Wi-Fi Scratch Card" style="border: 2px solid #7a6e80; width: 455px; height: auto; border-radius: 20px; box-shadow: 3px 3px 5px rgba(0,0,0,0.3);">
+                        <div style="flex: 1; text-align: left;">
+                            <p style="margin: 0 0 3px 0; font-size: 15px;"><b>High Speed Internet! Value Pack!!!</b></p>
+                            <p style="margin: 0 0 3px 0; color:#800080; font-weight:bold;">1 Hour: $5 HKD</p>
+                            <p style="margin: 0 0 5px 0; color:#800080; font-weight:bold;">24 Hours: $20 HKD</p>
+                            <p style="margin: 0; font-size: 12px; color: #555;">(Cheaper than cyber cafe! Faster than 56k!)</p>
+                        <p style="margin-top: 5px; font-size: 13px;"><b>How to use:</b> Buy <b>Scratch Card</b> at Reception.</p>
+                        </div>
+                    </div>
+                    <div class="gb-trans-divider"></div>
+                    <div style="margin-top: 5px; text-align: left;">
+                        <p style="margin: 0 0 3px 0; font-size: 15px;"><b>高速上网！超值套餐!!!</b></p>
+                        <p style="margin: 0 0 3px 0; color:#800080; font-weight:bold;">1 Hour: $5 HKD</p>
+                        <p style="margin: 0 0 5px 0; color:#800080; font-weight:bold;">24 Hours: $20 HKD</p>
+                        <p style="margin: 0; font-size: 12px; color: #555;">(比网吧便宜！比56k猫快！)</p>
+                        <p style="margin-top: 5px; font-size: 13px;"><b>使用方法：</b> 请到前台购买 <b>上网刮刮卡</b>。</p>
+                    </div>
+                    <div style="background: transparent; padding: 10px; border: 1px dotted #aaa; text-align: center; margin-top: 15px;">
+                        <div style="margin-bottom: 5px; font-weight: bold; color: #483D8B; font-size: 12px;">[ Select Network to Connect (选择网络连接) ]</div>
+                        <button class="crystal-btn" onclick="startScan()"><span style="font-size:16px; margin-right:5px;">🔍</span>SCAN FOR NETWORKS</button>
+                        <div id="network-results" class="network-screen-frame">
+                            <div class="network-list-box">
+                                <div style="text-align:center; padding-top:40px; color:#666;">Waiting for user action...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gb-entry">
+                    <h2 class="like-h3">Security (安保系统)</h2>
+                    <p style="margin-top: 10px;"><b>24H CCTV Surveillance</b><br><i style="color:#000080;">"Your safety is our priority!"</i></p>
+                    <p>Full Coverage: HD Cameras in all Block C corridors.<br>Recording: We keep tapes for <b>30 Days</b>.</p>
+                    <div class="gb-trans-divider"></div>
+                    <p style="margin-top: 10px;">
+                        <b><span class="lang-zh-CN">24小时监控系统</span><span class="lang-zh-HK" style="display:none;">24小時監控系統</span></b><br>
+                        <i style="color:#000080;"><span class="lang-zh-CN">“您的安全是我们的首要任务！”</span><span class="lang-zh-HK" style="display:none;">「您的安全是我們的首要任務！」</span></i>
+                    </p>
+                    <p>
+                        <span class="lang-zh-CN">全覆盖：C座走廊均有高清摄像头。<br>录像：为了安全，录像带保留 <b>30天</b>。</span>
+                        <span class="lang-zh-HK" style="display:none;">全覆蓋：C座走廊均有高清攝像頭。<br>錄像：為了安全，錄像帶保留 <b>30天</b>。</span>
+                    </p>
+                    
+                </div>
+                <div class="gb-entry">
+                    <h2 class="like-h3">24-Hour Hot Water (全天热水)</h2>
+                    <div class="gb-trans-divider"></div>
+                    <p style="margin-top: 10px;"><b>Best Shower in Global Mansions!</b><br>Galaxy Guest House uses a Central High-Pressure Boiler System. Enjoy a hot bath anytime, day or night! No limit!</p>
+                    <div class="gb-trans-divider"></div>
+                    <p style="margin-top: 10px;">
+                        <b><span class="lang-zh-CN">环球大厦最好的淋浴设施！</span><span class="lang-zh-HK" style="display:none;">環球大廈最好的淋浴設施！</span></b><br>
+                        <span class="lang-zh-CN">银河宾馆使用中央高压锅炉系统。无论白天黑夜，随时享受热水澡！不限时！</span>
+                        <span class="lang-zh-HK" style="display:none;">銀河賓館使用中央高壓鍋爐系統。無論白天黑夜，隨時享受熱水澡！不限時！</span>
+                    </p>
+                    <div class="hot-water-notice">
+                        <b>User Guide:</b><br>
+                        Because our professional boiler is located on the <br>
+                        Rooftop of Block E (Central Hub),<br>
+                        Please turn on the tap and <b>wait 3-5 minutes</b> for the water to get hot.
+                        <hr style="border: 0; border-bottom: 1px dashed #ffa500; margin: 8px 0;">
+                        <b><span class="lang-zh-CN">使用指南:</span><span class="lang-zh-HK" style="display:none;">使用指南：</span></b><br>
+                        <span class="lang-zh-CN">由于我们的专业锅炉位于 E 座天台（中央枢纽），<br>
+                        请打开水龙头，耐心等待 <b>3-5 分钟</b>，热水即来。</span>
+                        <span class="lang-zh-HK" style="display:none;">由於我們的專業鍋爐位於 E 座天台（中央樞紐），<br>
+                        請打開水龍頭，耐心等待 <b>3-5 分鐘</b>，熱水即來。</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-galaxy" class="xp-modal-overlay">
+                <div class="xp-window">
+                    <div class="xp-title-bar">
+                        <span>Galaxy_Guest Login Portal</span>
+                        <div class="xp-close-btn" onclick="closeModal('modal-galaxy')">X</div>
+                    </div>
+                    <div class="xp-body">
+                        <div style="text-align:center; margin-bottom:10px;">
+                            <img src="images/logo.png" style="width:100px; height:auto;">
+                        </div>
+                        <p style="font-size: 13px;">Please enter your Scratch Card details:</p>
+                        <span style="font-size: 13px;">Card Number:</span><br>
+                        <input type="text" class="xp-input" id="galaxy-card-num"><br>
+                        <span style="font-size: 13px;">Password:</span><br>
+                        <input type="password" class="xp-input" id="galaxy-pass"><br>
+                        <div style="text-align:right; margin-top:10px;">
+                            <button class="xp-btn" onclick="tryGalaxyLogin()">Login</button>
+                            <button class="xp-btn" onclick="closeModal('modal-galaxy')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-freebird" class="xp-modal-overlay">
+                <div class="xp-window">
+                    <div class="xp-title-bar">
+                        <span>Wireless Network Connection</span>
+                        <div class="xp-close-btn" onclick="closeModal('modal-freebird')">X</div>
+                    </div>
+                    <div class="xp-body">
+                        <div style="display:flex; align-items:center; margin-bottom:15px;">
+                            <div style="font-size:30px; margin-right:10px;">🔑</div>
+                            <div style="font-size: 13px;">
+                                The network <b>'free_bird'</b> requires a network key (WEP).
+                            </div>
+                        </div>
+                        <span style="font-size: 13px;">Network Key:</span><br>
+                        <input type="password" class="xp-input" id="freebird-key"><br>
+                        <div style="text-align:right; margin-top:10px;">
+                            <button class="xp-btn" onclick="tryFreeBirdConnect()">Connect</button>
+                            <button class="xp-btn" onclick="closeModal('modal-freebird')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-admin" class="xp-modal-overlay">
+                <div class="xp-window">
+                    <div class="xp-title-bar">
+                        <span>Administrator Login</span>
+                        <div class="xp-close-btn" onclick="closeModal('modal-admin')">X</div>
+                    </div>
+                    <div class="xp-body">
+                        <span style="font-size: 13px;">Password:</span><br>
+                        <input type="password" class="xp-input" id="admin-pass"><br>
+                        <div style="text-align:right; margin-top:10px;">
+                            <button class="xp-btn" onclick="tryAdminLogin()">Login</button>
+                            <button class="xp-btn" onclick="closeModal('modal-admin')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 位置交通 (Location) -->
+            <div id="page-location" class="content-block">
+    <h2>Location & Transportation (<span class="lang-zh-CN">位置与交通</span><span class="lang-zh-HK" style="display:none;">位置與交通</span>)</h2>
+    
+    <div style="text-align: center;">
+        <h3 style="border:none; margin:0 0 5px 0;">GETTING HERE / 如何到达</h3>
+        <i style="color: #0000;">"All roads lead to Global Mansions."</i>
+    </div>
+
+    <!-- 1. 黄金地段 -->
+    <div class="gb-entry">
+        <h2 class="like-h3">Golden Location (黄金地段)</h2>
+        
+        <!-- 图 A：地图位置 (Google Map Style) -->
+        <div style="text-align: center; margin: 15px 0;">
+            <img src="images/mapCoordinates.jpg" 
+                alt="Map of Tsim Sha Tsui" 
+                style="border: 3px solid #000; width: 500px; height: auto; box-shadow: 4px 4px 0px rgba(0,0,0,0.3);">
+            <div style="font-size: 12px; color: #666; margin-top: 5px; font-family: Arial;">[Map: Nathan Road & MTR Station]</div>
+        </div>
+
+        <p><b>Address:</b> No. 88, Nathan Road, Tsim Sha Tsui, Yau Tsim Mong District. (Next to Holiday Inn, opposite iSquare).</p>
+        <p><b>Accessibility:</b></p>
+        <ul>
+            <li><b>From Airport:</b> Take Cityflyer Bus A21. Stop No. 14 (Middle Road). Just 45 mins! ($33 HKD)</li>
+            <li><b>By MTR (Subway):</b> Tsim Sha Tsui Station, Exit E. Walk 1 minute.</li>
+            <li><b>By Train:</b> 5 mins walk to East Tsim Sha Tsui Station (Train to China border).</li>
+        </ul>
+
+        <div class="gb-trans-divider"></div>
+
+        <p><b><span class="lang-zh-CN">地址：</span><span class="lang-zh-HK" style="display:none;">地址：</span></b>
+            <span class="lang-zh-CN">油尖旺区尖沙咀 弥敦道 45A 号 C 座 17 楼，环球大厦 (Global Mansions)。 （假日酒店旁边，iSquare 对面）。</span>
+            <span class="lang-zh-HK" style="display:none;">油尖旺區尖沙咀 彌敦道 45A 號 C 座 17 樓，環球大廈 (Global Mansions)。 （假日酒店旁邊，iSquare 對面）。</span>
+        </p>
+        <p><b><span class="lang-zh-CN">交通指南：</span><span class="lang-zh-HK" style="display:none;">交通指南：</span></b></p>
+        <ul>
+            <li><b><span class="lang-zh-CN">机场巴士：</span><span class="lang-zh-HK" style="display:none;">機場巴士：</span></b>
+                <span class="lang-zh-CN">坐 A21 城巴。在第 14 站（中间道）下车。只要45分钟！</span>
+                <span class="lang-zh-HK" style="display:none;">坐 A21 城巴。在第 14 站（中間道）下車。只要45分鐘！</span>
+            </li>
+            <li><b><span class="lang-zh-CN">地铁 (MTR)：</span><span class="lang-zh-HK" style="display:none;">地鐵 (MTR)：</span></b>
+                <span class="lang-zh-CN">尖沙咀站 E 出口。步行1分钟即达大门口。</span>
+                <span class="lang-zh-HK" style="display:none;">尖沙咀站 E 出口。步行1分鐘即達大門口。</span>
+            </li>
+            <li><b><span class="lang-zh-CN">火车：</span><span class="lang-zh-HK" style="display:none;">火車：</span></b>
+                <span class="lang-zh-CN">步行5分钟到尖东站（直通罗湖/中国大陆）。</span>
+                <span class="lang-zh-HK" style="display:none;">步行5分鐘到尖東站（直通羅湖/中國大陸）。</span>
+            </li>
+        </ul>
+    </div>
+
+            <!-- 新增楼层平面图板块标题 + 内容 -->
+        <h2 class="like-h3">Floor Plan (楼层平面图)</h2>
+        
+        <!-- 图 B：C座17楼宾馆平面图 -->
+        <div style="text-align: center; margin: 15px 0;">
+            <img src="images/guesthouseFloorPlan.jpg" 
+                alt="Floor Plan of C Block 17/F Galaxy Guest House" 
+                style="border: 3px solid #000; width: 500px; height: auto; box-shadow: 4px 4px 0px rgba(0,0,0,0.3);">
+            <div style="font-size: 12px; color: #666; margin-top: 5px; font-family: Arial;">[Floor Plan: C Block 17/F Galaxy Guest House]</div>
+        </div>
+
+        <p><b>Floor Plan Note:</b> This is the layout of 17/F (our guest house floor) in Block C. You’ll find the Lifts (elevators), Reception (check-in counter), EXIT (safety staircase), and all room numbers here. Once you reach 17/F, follow the corridor to your room!</p>
+        
+        <div class="gb-trans-divider"></div>
+
+        <p>
+            <b><span class="lang-zh-CN">平面图说明：</span><span class="lang-zh-HK" style="display:none;">平面圖說明：</span></b>
+            <span class="lang-zh-CN">这是 C 座 17 楼（我们的客房楼层）的布局图。图中包含电梯（Lifts）、前台（Reception）、<b>安全出口（EXIT）</b>及所有客房编号。抵达 17 楼后，沿走廊即可前往您的房间。</span>
+            <span class="lang-zh-HK" style="display:none;">這是 C 座 17 樓（我們的客房樓層）的佈局圖。圖中包含電梯（Lifts）、前台（Reception）、<b>安全出口（EXIT）</b>及所有客房編號。抵達 17 樓後，沿走廊即可前往您的房間。</span>
+        </p>
+
+    <!-- 2. 环球大厦指南 -->
+    <div class="gb-entry">
+        <h2 class="like-h3">Building Guide (环球大厦指南)</h2>
+        
+        <!-- 图C：宾馆平面图 (放在指南部分作为参考) -->
+        <div style="text-align: center; margin: 15px 0; float: right; margin-left: 15px;">
+            <img src="images/globalMansionsShops.png"
+                 alt="Guest House Floor Plan" 
+                 style="border: 2px outset #fff; width: 240px; height: auto; background: #fff;">
+             <div style="font-size: 10px; color: #666; text-align: center;">[Floor Plan]</div>
+        </div>
+
+        <p><b>About Global Mansions:</b> This is a "City within a City". You can find everything on the Ground Floor (G/F) and 1st Floor:</p>
+        <ul>
+            <li><b>Money Exchange:</b> Best rates in HK! (Open till late night).</li>
+            <li><b>Food:</b> Best Curry & African Food.</li>
+            <li><b>Shopping:</b> Phones, Clothes, Electronics.</li>
+            <li><b>Security Note:</b> The G/F lobby is very busy. Watch your wallet. Do not follow strangers to other buildings.</li>
+        </ul>
+
+        <div class="clearfix"></div> <!-- 清除浮动 -->
+        <div class="gb-trans-divider"></div>
+
+        <p><b><span class="lang-zh-CN">关于环球大厦：</span><span class="lang-zh-HK" style="display:none;">關於環球大廈：</span></b>
+            <span class="lang-zh-CN">这是一个“城中之城”。在 G/F（底楼）和 1 楼，你可以找到一切：</span>
+            <span class="lang-zh-HK" style="display:none;">這是一個「城中之城」。在 G/F（底樓）和 1 樓，你可以找到一切：</span>
+        </p>
+        <ul>
+            <li><b><span class="lang-zh-CN">货币兑换：</span><span class="lang-zh-HK" style="display:none;">貨幣兌換：</span></b>
+                <span class="lang-zh-CN">全港汇率最好！（营业至深夜）。</span>
+                <span class="lang-zh-HK" style="display:none;">全港匯率最好！（營業至深夜）。</span>
+            </li>
+            <li><b><span class="lang-zh-CN">美食：</span><span class="lang-zh-HK" style="display:none;">美食：</span></b>
+                <span class="lang-zh-CN">最正宗的咖喱和非洲菜。</span>
+                <span class="lang-zh-HK" style="display:none;">最正宗的咖喱和非洲菜。</span>
+            </li>
+            <li><b><span class="lang-zh-CN">购物：</span><span class="lang-zh-HK" style="display:none;">購物：</span></b>
+                <span class="lang-zh-CN">手机、服装、电子产品批发。</span>
+                <span class="lang-zh-HK" style="display:none;">手機、服裝、電子產品批發。</span>
+            </li>
+            <li><b><span class="lang-zh-CN">安全提示：</span><span class="lang-zh-HK" style="display:none;">安全提示：</span></b>
+                <span class="lang-zh-CN">底楼大堂人流非常密集。看好钱包。别跟陌生人去其他楼。</span>
+                <span class="lang-zh-HK" style="display:none;">底樓大堂人流非常密集。看好錢包。別跟陌生人去其他樓。</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- 3. 电梯与大楼结构 -->
+    <div class="gb-entry">
+        <h2 class="like-h3">Lifts & Structure (电梯与大楼结构)</h2>
+        <!-- 英文警告框 -->
+        <div class="location-warning-box">
+            <p style="color: red; font-weight: bold; font-size: 16px; margin-top: 0;">IMPORTANT: ELEVATOR GUIDE (电梯指南)</p>
+            <p>Global Mansions has 5 separate towers: Block A, B, C, D, E.</p>
+            <ol>
+                <li><b>NO CONNECTION UPSTAIRS (楼上不互通):</b> The towers are physically separated above the 3rd floor. If you are in Block C, you CANNOT walk to Block E. To change blocks, you MUST go down to the Ground Floor lobby and take another lift.</li>
+                <li><b>WAIT TIME (等候时间):</b> Each block has only 2 small lifts. Due to high traffic (Traders with big boxes), waiting time can be 15-20 minutes. Please allow extra time for travel. We are not responsible for missed flights due to lift delay.</li>
+            </ol>
+        </div>
+        <div class="gb-trans-divider"></div>
+        <!-- 中文警告框 -->
+        <div class="location-warning-box">
+            <p style="color: red; font-weight: bold; font-size: 16px; margin-top: 0;">
+                <span class="lang-zh-CN">重要：电梯与大楼结构指南</span>
+                <span class="lang-zh-HK" style="display:none;">重要：電梯與大樓結構指南</span>
+            </p>
+            <p>
+                <span class="lang-zh-CN">环球大厦由 5 座独立塔楼组成：A、B、C、D、E 座。</span>
+                <span class="lang-zh-HK" style="display:none;">環球大廈由 5 座獨立塔樓組成：A、B、C、D、E 座。</span>
+            </p>
+            <ol>
+                <li><b><span class="lang-zh-CN">高层不互通 (Physical Isolation):</span><span class="lang-zh-HK" style="display:none;">高層不互通 (Physical Isolation):</span></b>
+                    <span class="lang-zh-CN">3楼以上，各座之间是物理隔离的。 如果你在 C 座，你不能直接走到 E 座。 如需换座，必须下到底楼大堂，再换乘另一座的电梯。</span>
+                    <span class="lang-zh-HK" style="display:none;">3樓以上，各座之間是物理隔離的。 如果你在 C 座，你不能直接走到 E 座。 如需換座，必須下到底樓大堂，再換乘另一座的電梯。</span>
+                </li>
+                <li><b><span class="lang-zh-CN">拥堵预警 (Delay Warning):</span><span class="lang-zh-HK" style="display:none;">擁堵預警 (Delay Warning):</span></b>
+                    <span class="lang-zh-CN">每座只有 2 部小电梯。 由于商人运货量大，电梯排队时间可能长达 15-20 分钟。 请预留充足时间。因等电梯导致的误机，本馆概不负责。</span>
+                    <span class="lang-zh-HK" style="display:none;">每座只有 2 部小電梯。 由於商人運貨量大，電梯排隊時間可能長達 15-20 分鐘。 請預留充足時間。因等電梯導致的誤機，本館概不負責。</span>
+                </li>
+            </ol>
+        </div>
+     </div>
+ </div>
+
+            <!-- 4. 预订 (Booking) -->
+            <div id="page-booking" class="content-block">
+                <h2>Reservation (<span class="lang-zh-CN">预订</span><span class="lang-zh-HK" style="display:none;">預訂</span>)</h2>
+
+                <p><b>Welcome to Galaxy Guest House!</b><br>
+                Please choose your room type below. We accept cash (HKD, RMB, USD). No Credit Card.Once you've made your decision, please give us a call.</p>
+
+                <h3 style="margin-top: 15px; border-bottom: none; font-family: 'Times New Roman', serif;">📅 Room Rates 2008 (<span class="lang-zh-CN">房价表</span><span class="lang-zh-HK" style="display:none;">房價表</span>)</h3>
+                
+                <table width="100%" border="1" cellpadding="6" cellspacing="0" bordercolor="#404040" style="background-color: #FFFFFF; font-size: 14px; border-collapse: separate; border: 2px ridge #808080;">
+                    <tr bgcolor="#000080" style="color: #FFFFFF; font-family: Tahoma, sans-serif;">
+                        <th width="25%" style="border: 1px solid #fff;">Room Type<br>(<span class="lang-zh-CN">房型</span><span class="lang-zh-HK" style="display:none;">房型</span>)</th>
+                        <th width="20%" style="border: 1px solid #fff;">Price<br>(<span class="lang-zh-CN">每晚/HKD</span><span class="lang-zh-HK" style="display:none;">每晚/HKD</span>)</th>
+                        <th style="border: 1px solid #fff;">Description<br>(<span class="lang-zh-CN">描述</span><span class="lang-zh-HK" style="display:none;">描述</span>)</th>
+                    </tr>
+
+                    <tr>
+                        <td align="center" bgcolor="#F0F0F0" style="border: 1px solid #808080;">
+                            <b style="color: #000080; font-family: Tahoma;">VIP Deluxe</b><br>
+                        <span style="font-size: 12px; color: #666;">(<span class="lang-zh-CN">VIP 豪华套房</span><span class="lang-zh-HK" style="display:none;">VIP 豪華套房</span>)</span>
+                        <br>
+                        
+                        </td>
+                        <td align="center" style="border: 1px solid #808080;">
+                            <span style="color: #000000; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace;">$280.00</span>
+                        </td>
+                        <td valign="top" style="border: 1px solid #808080; font-family: 'Times New Roman', serif;">
+                            <b>Top Class! (<span class="lang-zh-CN">顶级享受！</span><span class="lang-zh-HK" style="display:none;">頂級享受！</span>)</b>
+                            <ul style="margin: 5px 0; padding-left: 20px; font-size: 13px;">
+                                <li>Flat Screen TV <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">超豪华液晶电视</span><span class="lang-zh-HK" style="display:none;">超豪華液晶電視</span>)</span></li>
+                                <li>Big Fridge <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">大冰箱 - 夏日必备！</span><span class="lang-zh-HK" style="display:none;">大冰箱 - 夏日必備！</span>)</span></li>
+                                <li><b>Real Window</b> <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">有窗户 - 可看风景</span><span class="lang-zh-HK" style="display:none;">有窗戶 - 可看風景</span>)</span></li>
+                                <li>Private Toilet <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">独立厕所</span><span class="lang-zh-HK" style="display:none;">獨立廁所</span>)</span></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center" bgcolor="#F0F0F0" style="border: 1px solid #808080;">
+                            <b>Standard Room</b><br>
+                            <span style="font-size: 12px; color: #666;">(<span class="lang-zh-CN">标准房</span><span class="lang-zh-HK" style="display:none;">標準房</span>)</span>
+                        </td>
+                        <td align="center" style="border: 1px solid #808080;">
+                            <span style="color: #000000; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace;">$150.00</span>
+                        </td>
+                        <td valign="top" style="border: 1px solid #808080; font-family: 'Times New Roman', serif;">
+                            <b>Comfortable. (<span class="lang-zh-CN">舒适</span><span class="lang-zh-HK" style="display:none;">舒適</span>)</b>
+                            <ul style="margin: 5px 0; padding-left: 20px; font-size: 13px;">
+                                <li>Color TV <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">彩色电视</span><span class="lang-zh-HK" style="display:none;">彩色電視</span>)</span></li>
+                                <li>A/C <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">空调</span><span class="lang-zh-HK" style="display:none;">空調</span>)</span></li>
+                                <li>Tiled Floor <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">瓷砖地板</span><span class="lang-zh-HK" style="display:none;">瓷磚地板</span>)</span></li>
+                                <li><span style="color:#888;">No Window (<span class="lang-zh-CN">无窗</span><span class="lang-zh-HK" style="display:none;">無窗</span>)</span></li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center" bgcolor="#F0F0F0" style="border: 1px solid #808080;">
+                            <b>Budget Dorm</b><br>
+                            <span style="font-size: 12px; color: #666;">(<span class="lang-zh-CN">经济床位</span><span class="lang-zh-HK" style="display:none;">經濟床位</span>)</span>
+                        </td>
+                        <td align="center" style="border: 1px solid #808080;">
+                            <span style="color: #000000; font-size: 18px; font-weight: bold; font-family: 'Courier New', monospace;">$80.00</span>
+                        </td>
+                        <td valign="top" style="border: 1px solid #808080; font-family: 'Times New Roman', serif;">
+                            <b>For Traders. (<span class="lang-zh-CN">商人/背包客</span><span class="lang-zh-HK" style="display:none;">商人/背包客</span>)</b>
+                            <ul style="margin: 5px 0; padding-left: 20px; font-size: 13px;">
+                                <li>Bunk Bed <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">双层床</span><span class="lang-zh-HK" style="display:none;">雙層床</span>)</span></li>
+                                <li>Shower over Toilet <span style="color:#666; font-size:12px;">(<span class="lang-zh-CN">紧凑型淋浴</span><span class="lang-zh-HK" style="display:none;">緊湊型淋浴</span>)</span></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 5. 留言板 (Guestbook) -->
+            <div id="page-guestbook" class="content-block">
+                <h2>Guestbook (<span class="lang-zh-CN">留言板</span><span class="lang-zh-HK" style="display:none;">留言板</span>)</h2>
+                <p>Read what our visitors say about Galaxy Guest House.</p>
+                <div class="guestbook-container">
+                    <div class="guestbook-list">
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">Klaus</span><span class="gb-date">2008-05-09 21:43</span></div>
+                            <div class="gb-original">Achtung! ⚠️ Ich habe verdächtige Aktivitäten im Treppenhaus gesehen. Der große Reinigungsmann (The tall cleaner) hat einer Frau heimlich Pillen und Geld gegeben. Sie sah aus wie ein Junkie. Zittern, Husten... Ist das ein Drogenumschlagplatz?? (Drug dealing?) Sehr unsicher. Management muss handeln!</div>
+                            <div class="gb-trans-divider"><span> 由系统自动翻译自 [德语/英语]</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">注意！⚠️ 我在楼梯间看到了可疑活动。那个高个子的清洁工偷偷塞给一个女人药丸和钱。她看起来像个瘾君子。发抖、咳嗽……这里是毒品交易点吗？？非常不安全。管理层必须处理！</span>
+                                <span class="lang-zh-HK" style="display:none;">注意！⚠️ 我在樓梯間看到了可疑活動。那個高個子的清潔工偷偷塞給一個女人藥丸和錢。她看起來像個癮君子。發抖、咳嗽……這裡是毒品交易點嗎？？非常不安全。管理層必須處理！</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">Rayyan</span><span class="gb-date">2008-05-03 18:11</span></div>
+                            <div class="gb-original">Walao eh! 🥵 Lift wait 30 mins!! Ppl pushing like crazy……So hot inside, smell like sweat & spice.Also... what is that smell from Room 109? 🤢 </div>
+                            <div class="gb-trans-divider"><span>由系统自动翻译自 [英语]</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">哇靠！🥵 电梯等了30分钟！！人像疯了一样推挤……里面也太热了吧，全是汗味和香料味。还有……109 房那是什么味道？🤢</span>
+                                <span class="lang-zh-HK" style="display:none;">哇靠！🥵 電梯等了30分鐘！！人像瘋了一樣推擠……裡面也太熱了吧，全是汗味和香料味。還有……109 房那是什麼味道？🤢</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">Lagos_King</span><span class="gb-date">2008-04-20 09:42</span></div>
+                            <div class="gb-original">Visa rejected AGAIN!! 🚫 Agent says: 'No entry until after August'. My goods are stuck in Guangzhou factory!This year is too hard.</div>
+                            <div class="gb-trans-divider"><span>由系统自动翻译自 [英语]</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">签证又被拒了！！🚫 中介说：‘8月之前不让进’。我的货卡在广州工厂出不来！今年也太难了吧。</span>
+                                <span class="lang-zh-HK" style="display:none;">簽證又被拒了！！🚫 中介說：「8月之前不讓進」。我的貨卡在廣州工廠出不來！今年也太難了吧。</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">Sakura1985</span><span class="gb-date">2008-04-11 23:08</span></div>
+                            <div class="gb-original">信じられない！財布を落としたけど、スタッフの Aliさん が届けてくれた！😭 お金も全部無事です。彼は本当に親切な人！チップも断られた... Aliさんは天使です！(Ali is Angel!) (´∀`) アリガトウゴザイマス！！！</div>
+                            <div class="gb-trans-divider"><span>由系统自动翻译自 [日语]</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">难以置信！钱包掉了，但是员工 Ali 桑送回来了！😭 钱也都在。他真是个亲切的人！小费也被拒绝了……Ali 桑是天使！ (´∀`) 谢谢！！！</span>
+                                <span class="lang-zh-HK" style="display:none;">難以置信！錢包掉了，但是員工 Ali 桑送回來了！😭 錢也都在。他真是個親切的人！小費也被拒絕了……Ali 桑是天使！ (´∀`) 謝謝！！！</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">Hola</span><span class="gb-date">2008-04-09 14:15</span></div>
+                            <div class="gb-original">¡Gracias, Sr. Lau! Mi habitación de hecho tiene una VENTANA :D La mejor vista del... muro! Pero igual está bien.</div>
+                            <div class="gb-trans-divider"><span>由系统自动翻译自 [西班牙语]</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">谢谢刘先生！我的房间居然有个窗户！:D 虽然是看……墙景。但还是很棒！</span>
+                                <span class="lang-zh-HK" style="display:none;">謝謝劉先生！我的房間居然有個窗戶！:D 雖然是看……牆景。但還是很棒！</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">Sam</span><span class="gb-date">2008-03-27 14:42</span></div>
+                            <div class="gb-original">WTF is wrong with your auto-reply??? 🤬 I just emailed you saying: 'My Admin will send the deposit.' And your server replied with GARBAGE CODE! I just want to pay! What is wrong with your email?? FIX IT! WE ARE LOSING MONEY!</div>
+                            <div class="gb-trans-divider"><span> 由系统自动翻译自 [英语]</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">你们的自动回复有什么毛病？？？🤬 我刚发邮件说：‘我的行政助理 (Admin) 会汇订金过来。’ 结果你的服务器回复我一堆垃圾乱码！我只是想付钱！你们的邮箱系统怎么这样？？修好它！</span>
+                                <span class="lang-zh-HK" style="display:none;">你們的自動回覆有什麼毛病？？？🤬 我剛發郵件說：「我的行政助理 (Admin) 會匯訂金過來。」結果你的伺服器回覆我一堆垃圾亂碼！我只是想付錢！你們的郵箱系統怎麼這樣？？修好它！</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">阿生</span><span class="gb-date">2008-03-25 18:32</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">晕死！房间小到没有朋友啊？！😱 简直就是一个“笼屋”，动一下身体都难！还要150块！不过地段确实不错，下楼全部都在卖手机，跟华强北一模一样。</span>
+                                <span class="lang-zh-HK" style="display:none;">晕死！间房细到冇朋友啊？！😱 真系正一 “笼屋” 黎㗎，郁下个身都难！仲要 150 蚊！不过地段就真系正，落楼下全部都系卖手机嘅，同华强北一模一样。</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">Mike</span><span class="gb-date">2008-03-07 22:40</span></div>
+                            <div class="gb-original">Good business. Clean room. Fast Wifi. A+++++ Transaction. Will buy again.</div>
+                            <div class="gb-trans-divider"><span>由系统自动翻译自 [英语]</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">生意不错。房间干净。网速快。A+++++ 级交易。会再来。</span>
+                                <span class="lang-zh-HK" style="display:none;">生意不錯。房間乾淨。網速快。A+++++ 級交易。會再來。</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">ChanTaiMan</span><span class="gb-date">2008-03-01 09:03</span></div>
+                            <div class="gb-translated-content">
+                                <span class="lang-zh-CN">这家民宿超级棒！我在这里住了10次了。刘老板又老实又帅，不会骗人，也没有噪音。我推荐给我所有朋友！全香港最棒！</span>
+                                <span class="lang-zh-HK" style="display:none;">呢間民宿超正！我係度住咗 10 次㗎啦。劉老闆又老實又靚仔，唔會呃人，又冇嘈音。我推介俾我所有朋友！全香港最正！</span>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <div class="gb-header"><span class="gb-name">Xiang_Jia_555</span><span class="gb-date">2008-02-03 20:21</span></div>
+                            <div class="gb-content-simple">北上的火车全停了！❄️回不去了！都在说广州站滞留了几十万人……好绝望。被迫在香港多住几天，钱包快空了。这里有便宜的泡面卖吗？ 😭</div>
+                        </div>
+                        <div style="text-align: center; color: #666; font-size: 0.8em; padding: 10px;"></div>
+                    </div>
+                    <div class="gb-post-form">
+                        <div class="gb-form-title"> Sign the Guestbook </div>
+                        <div class="gb-input-row"><input type="text" class="gb-input" placeholder="Name"></div>
+                        <div class="gb-input-row"><textarea class="gb-textarea" placeholder="Message"></textarea></div>
+                        <!-- 新增发送按钮 -->
+                        <button id="guestbook-submit" style="
+                            margin-top: 10px;
+                            padding: 6px 20px;
+                            background: #000080;
+                            color: #fff;
+                            border: 3px ridge #fff;
+                            font-size: 16px;
+                            font-weight: bold;
+                            cursor: pointer;
+                            box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+                        ">
+                            发送 (Send)
+                        </button>
+                        <div class="clearfix"><button class="gb-submit-btn" onclick="alert('❌ SYSTEM ERROR: Connection Timed Out.\n\n[系统错误]：无法连接到数据库服务器。\n请检查您的 56k 调制解调器设置或稍后再试。')">Submit (提交)</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 占位页面 -->
+            <div id="page-about" class="content-block active">
+                <div class="gb-entry">
+                    <h2>About Us (<span class="lang-zh-CN">关于我们</span><span class="lang-zh-HK" style="display:none;">關於我們</span>)</h2>
+                    <div class="about-card">
+                    <div style="font-weight: bold; color: #000080; margin-top: 6px; text-align: center;">
+                        GALAXY GUEST HOUSE / 銀河賓館
+                    </div>
+                    <div style="font-size: 14px; color: #483D8B; font-weight: bold; text-align: center;">
+                        <span>Your home in Tsim Sha Tsui.</span><br><span>你在尖沙咀的家</span>
+                    </div>
+                    <div class="card-frame">
+                        <iframe src="logoTwoPointZero.html" title="Galaxy Guest House Card" loading="lazy"></iframe>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="gb-entry">
+                    <h2 class="like-h3">Location is King (黄金地段)</h2>
+                    <div class="gb-trans-divider"></div>
+                    <p>
+                        LOCATION! LOCATION! LOCATION! We are in the center of the world: Global Mansions (Block C, 17/F).
+                        Downstairs is Nathan Road (Golden Mile). 1 minute to MTR. 5 minutes to Star Ferry.
+                        Why sleep in expensive hotel? Sleep here, save money, do big business!
+                    </p>
+                    <div class="gb-trans-divider"></div>
+                    <p>
+                        <span class="lang-zh-CN">地段！地段！地段！ 我们位于世界的中心：环球大厦 (C座17楼)。 楼下就是弥敦道（黄金一英里）。<br>
+                        1分钟到地铁，5分钟到天星小轮。 为什么要住贵价酒店？ 住这里，省下钱，做大生意！</span>
+                        <span class="lang-zh-HK" style="display:none;">地段！地段！地段！ 我們位於世界的中心：環球大廈 (C座17樓)。 樓下就是彌敦道（黃金一英里）。<br>
+                        1分鐘到地鐵，5分鐘到天星小輪。 為什麼要住貴價酒店？ 住這裡，省下錢，做大生意！</span>
+                    </p>
+                </div>
+
+                <div class="gb-entry">
+                    <h2 class="like-h3">History (我们的历史)</h2>
+                    <div class="gb-trans-divider"></div>
+                    <p>
+                        Since 1995. Old Brand, Good Trust. Mr. Lau open this hostel 13 years ago. We know what you need.
+                        We welcome friends from Africa, South Asia, Middle East. We are not fancy, but we are Real.
+                    </p>
+                    <div class="gb-trans-divider"></div>
+                    <p>
+                        <span class="lang-zh-CN">始于 1995 年。老字号，信得过。 刘先生十三年前创办本宾馆。我们懂你需要什么。<br>
+                        欢迎来自 非洲、南亚、中东、内地的朋友。 我们不搞花哨的，我们只做 实在 的生意。</span>
+                        <span class="lang-zh-HK" style="display:none;">始於 1995 年。老字號，信得過。 劉先生十三年前創辦本賓館。我們懂你需要什麼。<br>
+                        歡迎來自 非洲、南亞、中東、內地的朋友。 我們不搞花哨的，我們只做 實在 的生意。</span>
+                    </p>
+                </div>
+
+                <div class="gb-entry">
+                    <h2 class="like-h3">Business Friendly (商人首选)</h2>
+                    <div class="gb-trans-divider"></div>
+                    <ul>
+                        <li>Big Space: We have Space for your big luggage.</li>
+                        <li>Free Scale (40kg): Check your box weight before airport. No overcharge!</li>
+                        <li>Packing Area: Free tape and paper.</li>
+                        <li>Cash Friendly: We accept USD, RMB, Euro, HKD. No bank trouble.</li>
+                    </ul>
+                    <div class="gb-trans-divider"></div>
+                    <ul>
+                        <li><span class="lang-zh-CN">大空间： 放得下你的大货箱。</span><span class="lang-zh-HK" style="display:none;">大空間： 放得下你的大貨箱。</span></li>
+                        <li><span class="lang-zh-CN">免费大秤 (40kg)： 去机场前先称重。绝不超重！</span><span class="lang-zh-HK" style="display:none;">免費大秤 (40kg)： 去機場前先秤重。絕不超載！</span></li>
+                        <li><span class="lang-zh-CN">打包区： 免费提供胶带和纸箱。</span><span class="lang-zh-HK" style="display:none;">打包區： 免費提供膠帶和紙箱。</span></li>
+                        <li><span class="lang-zh-CN">现金友好： 收美金、人民币、欧元、港币。不需要走银行。</span><span class="lang-zh-HK" style="display:none;">現金友好： 收美金、人民幣、歐元、港幣。不需要走銀行。</span></li>
+                    </ul>
+                </div>
+
+                <div class="gb-entry">
+                    <h2 class="like-h3">Block C vs Block E (为什么是 C 座？)</h2>
+                    <div class="gb-trans-divider"></div>
+                    <p>
+                        Important Note: Global Mansions is big. Block C is Safe Zone.
+                        In Block C, we have Mr. Gurung (Security). We have CCTV. You sleep, we watch. Safety 100%.
+                    </p>
+                    <div class="gb-trans-divider"></div>
+                    <p>
+                        <span class="lang-zh-CN">重要提示： 环球大厦很大。C 座是安全区。 在 C 座，我们有 Gurung 先生（保安）。我们有 监控。<br>
+                        你睡觉，我们值班。安全 100%。</span>
+                        <span class="lang-zh-HK" style="display:none;">重要提示： 環球大廈很大。C 座是安全區。 在 C 座，我們有 Gurung 先生（保安）。我們有 監控。<br>
+                        你睡覺，我們值班。安全 100%。</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div id="page-guide" class="content-block">
+                <h2>Hong Kong Guide</h2>
+                <p>Famous attractions near us:</p>
+                <ul>
+                    <li>Victoria Harbour (5 min walk)</li>
+                    <li>Star Ferry</li>
+                    <li>Avenue of Stars</li>
+                </ul>
+            </div>
+            <div id="page-visa" class="content-block">
+    
+    <div class="gb-entry">
+        <h2>Visa & Immigration Service (签证与移民服务)</h2>
+    </div>
+
+    <div class="gb-entry">
+        <h3 class="like-h3">China Visa Application (代办中国签证)</h3>
+        
+        <p>Need to enter Mainland China for business or trade? We provide fast and reliable visa application services.</p>
+        
+        <ul style="line-height: 1.6; margin-top: 10px;">
+    <li><b>Standard (3 Days):</b> $500 HKD</li>
+    <li><b>Express (24 Hours):</b> $800 HKD</li>
+    <li><b>Super Rush (Same Day):</b> $1,200 HKD (Get it before border closes!)</li>
+</ul>
+        
+        <p 
+            <b>Note:</b> Nigerian & Pakistani passports require Extra Guarantee Money. Please ask Mr. Lau.
+        </p>
+
+        <div class="gb-trans-divider"></div>
+
+        <p>需要进入中国大陆进行商业或贸易？我们提供快速、可靠的签证代办服务。</p>
+        
+        <ul style="line-height: 1.6; margin-top: 10px;">
+            <li><b>标准件 (3天):</b> $500 HKD</li>
+             <li><b>加急件 (24小时):</b> $800 HKD</li>
+              <li><b>特急件 (当天取):</b> $1,200 HKD (可以在当天口岸关闭前拿到它)</li>
+        </ul>
+
+        <p 
+            <b>备注:</b> 尼日利亚和巴基斯坦护照需要额外担保金。请咨询刘先生。
+        </p>
+    </div>
+
+    <div class="gb-entry">
+        <h2 class="like-h3">Visa Run Service (签证延期跑腿)</h2>
+        
+        <p><span style="color:#000080;">Visa expiring soon? Don't become an overstayer!</span></p>
+        <p>We help you refresh your stay permit.</p>
+
+        <ul style="line-height: 1.6; margin-top: 10px;">
+            <li><b>Macau Run:</b> Round-trip ferry ticket + form filling assistance.</li>
+            <li><b>Shenzhen Border Run (Lo Wu):</b> Guide service provided to the border.</li>
+        </ul>
+
+        <p style="font-size: 12px; color: #000000; font-weight: bold; margin-top: 10px;">
+            Warning: Immigration officers are strict recently. If you have "bad records", we can introduce you to "Special Lawyers".
+        </p>
+
+        <div class="gb-trans-divider"></div>
+
+        <p><span style="color:#000080;">签证快过期了？别变成逾期居留者！</span></p>
+
+        <p>我们帮您刷新逗留许可。</p>
+
+        <ul style="line-height: 1.6; margin-top: 10px;">
+            <li><b>澳门往返跑:</b> 提供往返船票 + 表格填写协助。</li>
+            <li><b>深圳口岸跑 (罗湖):</b> 提供到达口岸的向导服务。</li>
+        </ul>
+
+        <p style="font-size: 12px; color: #000000; font-weight: bold; margin-top: 10px;">
+            警告: 最近入境处查得很严。如果您有“不良记录”，我们可以给您介绍“特殊律师”。
+        </p>
+    </div>
+
+    <div class="gb-entry">
+        <h2 class="like-h3">Asylum Seekers (寻求庇护者指引)</h2>
+
+        <p>Looking for protection? Looking for the <b>UNHCR Office</b>? We have the information you need.</p>
+        
+        <ul style="line-height: 1.6; margin-top: 10px;">
+            <li><b>UNHCR Address:</b> We provide clear directions and map to Yau Ma Tei office.</li>
+            <li><b>Our Service:</b> We can teach you how to fill the "Torture Claim" forms correctly.</li>
+            <li><b>Price:</b> Negotiable (Talk to Mr. Lau for details).</li>
+        </ul>
+
+        <div class="gb-trans-divider"></div>
+
+        <p>在寻求保护？在找<b>联合国难民署办公室</b>？我们有您需要的信息。</p>
+
+        <ul style="line-height: 1.6; margin-top: 10px;">
+            <li><b>联合国难民署地址:</b> 我们提供清晰的指引和地图，带您去油麻地办公室。</li>
+            <li><b>我们的服务:</b> 我们可以教您如何正确填写“酷刑声请”表格。</li>
+            <li><b>价格:</b> 面议（详情请与刘先生洽谈）。</li>
+        </ul>
+    </div>
+
+</div>
+            
+
+            <div id="page-news" class="content-block">
+                <h2>Latest News Archive</h2>
+                <ul>
+                    <li><font color="red">[2008-05-01]</font> We are closing soon. Thanks for support!</li>
+                    <li><font color="red">[2008-04-15]</font> New AC installed in Room 304.</li>
+                    <li><font color="red">[2008-02-10]</font> Happy Lunar New Year!</li>
+                    <li><font color="red">[2007-12-25]</font> Christmas Party photos uploaded.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="clearfix"></div>
+    </div>
+
+    <!-- 脚本逻辑 -->
+    <script>
+        function showPage(pageId) {
+            var pages = document.querySelectorAll('.content-block');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            var target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const defaultLang = localStorage.getItem('preferredLang') || 'zh-CN';
+            switchLang(defaultLang);
+            
+            const settingsPopupHTML = `
+            <div id="settings-popup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+                <div class="xp-window" style="width:320px; background-color:#D4D0C8; border:2px outset #FFFFFF; box-shadow:4px 4px 0px rgba(0,0,0,0.5); font-family:'Tahoma','SimSun',sans-serif; display:flex; flex-direction:column;">
+                    <div class="xp-title-bar" style="background: linear-gradient(to right, #000080, #1084d0); color: white; padding: 3px 5px; font-size: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; letter-spacing: 0.5px;">
+                        <span style="display:flex; align-items:center; gap:5px;">
+                            <img src="https://placehold.co/12x12/D4D0C8/000080?text=K" style="border:0;"> 
+                            Administrator Login
+                        </span>
+                        <div id="close-popup" class="xp-close-btn" style="background-color:#D4D0C8; color:black; border:1px outset #fff; width:16px; height:16px; line-height:14px; text-align:center; cursor:pointer; font-size:11px; font-family: Arial, sans-serif; font-weight: bold;">X</div>
+                    </div>
+                    <div class="xp-body" style="padding:15px; color:#000;">
+                        <div style="display:flex; align-items:flex-start; margin-bottom:15px; gap:10px;">
+                            <div style="font-size:32px;">🔐</div>
+                            <div style="font-size:12px; line-height:1.4;">
+                                Enter user credentials to access System Configuration.<br>
+                                <span style="color:#666;">(Authorized personnel only)</span>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-bottom:10px;">
+                            <span class="form-label" style="display:block; margin-bottom:3px; font-size:12px;">Username (用户名):</span>
+                            <input type="text" class="retro-input" value="adminMrLiu" readonly style="width:95%; border:2px inset #fff; padding:3px; font-family:'Courier New', monospace; font-size:13px; background-color:#e0e0e0; color:#555;">
+                        </div>
+                        <div class="form-row" style="margin-bottom:10px;">
+                            <span class="form-label" style="display:block; margin-bottom:3px; font-size:12px;">Password (密码):</span>
+                            <input type="password" id="admin-password-main" class="retro-input" style="width:95%; border:2px inset #fff; padding:3px; font-family:'Courier New', monospace; font-size:13px;">
+                        </div>
+                        <div id="error-msg-main" style="color:red; font-size:12px; margin-top:5px; height:14px; text-align:center; font-weight:bold; visibility:hidden;"></div>
+                        <div class="action-bar" style="margin-top:15px; display:flex; justify-content:flex-end; gap:8px;">
+                            <button class="xp-btn" id="ok-btn" style="min-width:70px; background-color:#D4D0C8; border:2px outset #fff; padding:4px 8px; font-size:11px; cursor:pointer; font-family:'Tahoma', sans-serif; color:#000;">OK</button>
+                            <button class="xp-btn" id="cancel-btn" style="min-width:70px; background-color:#D4D0C8; border:2px outset #fff; padding:4px 8px; font-size:11px; cursor:pointer; font-family:'Tahoma', sans-serif; color:#000;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+            document.body.insertAdjacentHTML('beforeend', settingsPopupHTML);
+            const settingsBtn = document.getElementById('settings-btn');
+            const settingsPopup = document.getElementById('settings-popup');
+            const closePopupBtn = document.getElementById('close-popup');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const okBtn = document.getElementById('ok-btn');
+            const errorMsgMain = document.getElementById('error-msg-main');
+            const passInputMain = document.getElementById('admin-password-main');
+            
+            if (settingsBtn && settingsPopup) {
+                settingsBtn.addEventListener('click', () => { 
+                    settingsPopup.style.display = 'flex'; 
+                    errorMsgMain.style.visibility = 'hidden';
+                    passInputMain.value = '';
+                    passInputMain.focus();
+                });
+            }
+            [closePopupBtn, cancelBtn].forEach(btn => {
+                if (btn) btn.addEventListener('click', () => { settingsPopup.style.display = 'none'; });
+            });
+            if (okBtn) {
+                okBtn.addEventListener('click', () => {
+                    if (passInputMain.value === 'Proverbs1022') {
+                        settingsPopup.style.display = 'none';
+                    } else {
+                        errorMsgMain.textContent = '密碼輸入錯誤，請重新輸入';
+                        errorMsgMain.style.visibility = 'visible';
+                        passInputMain.value = '';
+                        passInputMain.focus();
+                        setTimeout(() => { errorMsgMain.style.visibility = 'hidden'; }, 3000);
+                    }
+                });
+            }
+            if (settingsPopup) {
+                settingsPopup.addEventListener('click', (e) => {
+                    if (e.target === settingsPopup) { settingsPopup.style.display = 'none'; }
+                });
+            }
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetLang = this.dataset.lang;
+                    switchLang(targetLang);
+                    localStorage.setItem('preferredLang', targetLang);
+                });
+            });
+            function switchLang(targetLang) {
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.lang === targetLang);
+                    btn.style.color = btn.classList.contains('active') ? '#fff' : '#000';
+                    btn.style.background = btn.classList.contains('active') ? '#000080' : 'transparent';
+                });
+                document.querySelectorAll('.lang-zh-CN, .lang-zh-HK').forEach(el => {
+                    el.style.display = 'none';
+                });
+                document.querySelectorAll(`.lang-${targetLang}`).forEach(el => {
+                    el.style.display = el.tagName === 'SPAN' ? 'inline' : 'block';
+                });
+            }
+        });
+    </script>
+    <script>
+        // --- 银河宾馆新闻系统 v3.0 (Professional) ---
+        const newsData = [
+            {
+                date: "2008-05-13",
+                title: "EMERGENCY REPAIR TONIGHT",
+                contentEn: "Sorry! Tonight from 01:00 AM to 04:00 AM, we are fixing water pipes in Block C. We must use Heavy Hammer. You may hear Loud Bangs (BOOM! BOOM!). It is normal. Just go back to sleep. We do this for you.",
+                contentCn: "抱歉！今晚凌晨1点到4点，C座修水管。要用重锤。你可能会听到巨响。正常的。继续睡。",
+                contentHk: "抱歉！今晚凌晨1點到4點，C座修水管。要用重錘。你可能會聽到巨響。正常的。繼續睡。"
+            },
+            {
+                date: "2008-02-15",
+                title: "OLD WATER TANK NOTICE",
+                contentEn: "Notice: The big rusty tank on Block E roof is OFFLINE. To keep you safe, I have WELDED IT SHUT. It is now just a solid metal box. Impossible to open. Do not climb! High Voltage!",
+                contentCn: "通知：E座天台那个生锈大水箱停用了。为了安全，我已经把它【焊死】了。现在打不开。别爬！有高压电！",
+                contentHk: "通知：E座天台那個生鏽大水箱停用了。為了安全，我已經把它【焊死】了。現在打不開。別爬！有高壓電！"
+            }
+        ];
+
+        let currentNewsIndex = 0;
+
+        function renderNews() {
+            const display = document.getElementById('news-display');
+            const item = newsData[currentNewsIndex];
+            
+            // 新的 HTML 结构：更紧凑，更像软件界面
+            display.innerHTML = `
+                <div class="news-title-bar">${item.title}</div>
+                <div class="news-body-container">
+                    <div class="news-meta-info">DATE: ${item.date}</div>
+                    
+                    <div class="news-text-en">${item.contentEn}</div>
+                    
+                    <div class="news-split-line"></div>
+                    
+                    <div class="news-text-cn">
+                        <span class="lang-zh-CN">${item.contentCn}</span>
+                        <span class="lang-zh-HK" style="display:none;">${item.contentHk}</span>
+                    </div>
+                </div>
+            `;
+
+            // 更新页码 (稍微优化了显示格式)
+            document.getElementById('news-page-indicator').innerText = (currentNewsIndex + 1) + " / " + newsData.length;
+
+            // 按钮逻辑
+            const prevBtn = document.getElementById('btn-prev-news');
+            const nextBtn = document.getElementById('btn-next-news');
+
+            prevBtn.className = currentNewsIndex === 0 ? 'news-btn disabled' : 'news-btn';
+            nextBtn.className = currentNewsIndex === newsData.length - 1 ? 'news-btn disabled' : 'news-btn';
+        }
+
+        function changeNews(direction) {
+            const newIndex = currentNewsIndex + direction;
+            if (newIndex >= 0 && newIndex < newsData.length) {
+                currentNewsIndex = newIndex;
+                renderNews();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderNews();
+        });
+    </script>
+    <script>
+        /* --- Services 页面交互逻辑 --- */
+        function startScan() {
+            const frame = document.getElementById('network-results');
+            const list = frame.querySelector('.network-list-box');
+            frame.style.display = 'block';
+            list.innerHTML = '<div style="text-align:center; padding-top:40px;">Scanning for networks...<br><progress value="0" max="100" id="scan-prog"></progress></div>';
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                const progBar = document.getElementById('scan-prog');
+                if (progBar) progBar.value = progress;
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    showNetworkList();
+                }
+            }, 150);
+        }
+        function showNetworkList() {
+            const frame = document.getElementById('network-results');
+            const list = frame.querySelector('.network-list-box');
+            list.innerHTML = `
+                <div class="network-item" onclick="openGalaxyLogin()">
+                    <div>
+                        <b>Galaxy_Guest</b> 🔒<br>
+                        <span style="color:#666; font-size:10px;">Security-enabled wireless network</span>
+                    </div>
+                    <div style="color:#00cc00; font-weight:bold;">|||||</div>
+                </div>
+                <div class="network-item" onclick="openFreeBirdLogin()">
+                    <div>
+                        <b>free_bird</b> 🔒<br>
+                        <span style="color:#666; font-size:10px;">Security-enabled wireless network</span>
+                    </div>
+                    <div style="color:orange; font-weight:bold;">||</div>
+                </div>
+            `;
+        }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function openGalaxyLogin() { document.getElementById('modal-galaxy').style.display = 'flex'; }
+        function tryGalaxyLogin() {
+            alert("Error: Invalid Card Number.\nPlease purchase a scratch card at Reception.\n(错误：无效卡号。请至前台购买。)");
+            document.getElementById('galaxy-card-num').value = "";
+            document.getElementById('galaxy-pass').value = "";
+        }
+        function openFreeBirdLogin() { document.getElementById('modal-freebird').style.display = 'flex'; }
+        function tryFreeBirdConnect() {
+            const key = document.getElementById('freebird-key').value;
+            if (key === "asdfghjkl") {
+                alert("Authenticating...\n\nConnection Successful!\nRedirecting to network host...");
+                window.location.href = "Ali_Blog.html";
+            } else {
+                alert("Network Error:\nThe network key is incorrect.\n(密码错误)");
+                document.getElementById('freebird-key').value = "";
+            }
+        }
+        function adminLogin() {
+            const password = prompt("请输入密码：");
+            if (password === "Proverbs1022") {
+                window.location.href = "ads.html";
+            } else if (password !== null) {
+                alert("密码错误，请重新输入！");
+            }
+        }
+        function tryAdminLogin() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === "Proverbs1022") {
+                window.location.href = "ads.html";
+            } else {
+                alert("Invalid Password");
+                document.getElementById('admin-pass').value = "";
+            }
+        }
+    </script>
+</body>
+</html>

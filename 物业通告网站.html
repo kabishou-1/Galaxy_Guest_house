@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>環球大廈物業管理處 - 官方通告</title>
+    <!-- 引入 Google Fonts 增加美觀度 (Noto Serif TC 用於公文，Noto Sans TC 用於介面) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定義樣式補充 */
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .document-paper {
+            background-color: white;
+            box-shadow: 0 0 0 1px #e2e8f0, 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border-top: 3px solid #003366;
+            border-top-width: 3px;
+        }
+        /* 公文專用字體 */
+        .official-text {
+            font-family: 'Noto Serif TC', serif;
+        }
+        /* 模擬打印紙張的紋理 */
+        .paper-texture {
+            background-image: radial-gradient(rgba(243,243,243,0.35) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        /* 表格樣式優化 */
+        .notice-table th {
+            background-color: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 700;
+            white-space: nowrap; /* 表頭不換行 */
+        }
+        .notice-table td {
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top; /* 內容頂部對齊，更整齊 */
+        }
+        .notice-table th, .notice-table td {
+            padding: 0.8rem 0.75rem !important;
+            line-height: 1.6;
+        }
+        .notice-table {
+            margin-top: 1rem !important;
+            margin-bottom: 1.5rem !important;
+        }
+        .notice-table td.bg-red-50\/50 {
+            background-color: #fff1f1 !important;
+            color: #9b1c1c !important;
+        }
+        .notice-table td.bg-orange-50\/50 {
+            background-color: #fff7ed !important;
+            color: #c2410c !important;
+        }
+        /* 打印媒體查詢 */
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none; }
+            .document-paper { border-top: 3px solid #003366 !important; border: 1px solid #e2e8f0 !important; margin: 0; padding: 0; }
+            .paper-texture { background-image: none !important; }
+        }
+        .official-text section p {
+            text-indent: 2em;
+            padding-left: 0 !important;
+        }
+        .document-paper h2 {
+            font-size: clamp(1.875rem, 3vw, 2.5rem) !important;
+        }
+        .notice-table th span.text-xs {
+            font-size: 0.7rem !important;
+            line-height: 1.2;
+        }
+        .official-text .flex > div p .font-bold {
+            margin-right: 0.5rem;
+        }
+        .document-paper > article > div:last-of-type {
+            margin-top: 8rem !important;
+        }
+        .notice-table thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #fff;
+        }
+        .overflow-x-auto {
+            position: relative;
+        }
+        .overflow-x-auto::after {
+            content: "← 左右滑動查看更多 →";
+            display: none;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .overflow-x-auto::after { display: block; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- [虛構部分] 網站頂部導航 -->
+    <header class="bg-[#003366] text-white shadow-md no-print">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <!-- 虛構 Logo -->
+                <div class="w-10 h-10 bg-white rounded-sm flex items-center justify-center text-[#003366] font-bold text-xl border-2 border-[#c0a062]">
+                    W
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-wide">環球大廈物業管理處</h1>
+                    <p class="text-xs text-gray-300 uppercase tracking-widest">Property Management Office, Global Mansions</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#" class="hover:text-[#c0a062] transition">首頁</a>
+                <a href="#" class="hover:text-[#c0a062] transition">法團架構</a>
+                <a href="#" class="text-[#c0a062] border-b-2 border-[#c0a062] pb-1">最新通告</a>
+                <a href="#" class="hover:text-[#c0a062] transition">住戶服務</a>
+                <a href="#" class="hover:text-[#c0a062] transition">聯絡我們</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- [虛構部分] 麵包屑導航 -->
+    <div class="bg-white border-b border-gray-200 py-2 no-print">
+        <div class="container mx-auto px-4 text-xs text-gray-500">
+            首頁 > 通告中心 > 2008年度通告 > 案件善後報告
+        </div>
+    </div>
+
+    <!-- 主要內容區域 -->
+    <main class="flex-grow container mx-auto px-4 py-8 md:py-12">
+        
+        <!-- 文件紙張容器 -->
+        <div class="document-paper paper-texture max-w-4xl mx-auto p-8 md:p-16 border-t-4 border-[#003366]">
+            
+            <!-- 公文內容開始 -->
+            <article class="official-text text-gray-800 leading-relaxed">
+                
+                <!-- 公文標頭 -->
+                <div class="text-center mb-10 border-b-2 border-double border-gray-300 pb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold text-black mb-2 tracking-wider">環球大廈物業管理處 (OPC) 官方通告</h2>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-700 mb-4 tracking-wide">C 座 17 樓資產清點及現場移交報告</h3>
+                    <p class="text-sm md:text-base text-gray-500 font-serif italic tracking-wide">(Official Notice: Asset Handover and Unit Audit)</p>
+                </div>
+
+                <!-- 收件人與日期 -->
+                <div class="flex flex-col md:flex-row justify-between mb-8 text-sm md:text-base">
+                    <div class="mb-4 md:mb-0">
+                        <p><span class="font-bold">致：</span> 環球大廈全體業主及住戶 (To: All Owners and Residents of Global Mansions)</p>
+                        <p><span class="font-bold">事由：</span> C 座 17 樓賓館刑事案件善後</p>
+                    </div>
+                    <div class="text-left md:text-right">
+                        <p class="whitespace-nowrap"><span class="font-bold">發出日期：</span> 二零零八年五月十九日（2008 年 5 月 19 日）</p>
+                        <p class="text-gray-500 text-xs mt-1 whitespace-nowrap">檔號：OPC/SEC/2008/0519-C17</p>
+                    </div>
+                </div>
+
+                <hr class="border-gray-300 mb-8">
+
+                <!-- 第一部分 -->
+                <section class="mb-10">
+                    <h4 class="text-lg font-bold mb-4 flex items-center text-[#003366]">
+                        <span class="mr-2">一、</span> 單元移交與現場狀況 (Unit Status)
+                    </h4>
+                    <p class="pl-0 md:pl-8 text-justify leading-7">
+                        經重案組完成現場勘查，該單元已於 5 月 18 日正式解除封鎖，並已進行全面消毒。現由本業主立案法團及受託律師團隊接管。
+                    </p>
+                </section>
+
+                <!-- 第二部分 -->
+                <section class="mb-10">
+                    <h4 class="text-lg font-bold mb-4 flex items-center text-[#003366]">
+                        <span class="mr-2">二、</span> 安保與資產損失分析 (Security & Asset Loss Analysis)
+                    </h4>
+                    <p class="pl-0 md:pl-8 mb-6 text-justify">
+                        本清點報告主要列明兩次資產損失事件，並評估本次事件對整體物業安保的影響：
+                    </p>
+                    
+                    <div class="overflow-x-auto pl-0 md:pl-8">
+                        <table class="notice-table w-full text-sm text-left border border-gray-300">
+                            <thead>
+                                <tr>
+                                    <th class="p-3 text-gray-700">分類</th>
+                                    <th class="p-3 text-gray-700">事件描述 (Event Description)</th>
+                                    <th class="p-3 text-gray-700">損失時間 (Time Frame)</th>
+                                    <th class="p-3 text-gray-700">損失評估 (Loss Assessment)</th>
+                                    <th class="p-3 text-gray-700">現場狀態 (Scene Status)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <!-- 強制不換行 -->
+                                    <td class="p-3 font-bold text-red-800 bg-red-50/50 whitespace-nowrap">主損失</td>
+                                    <td class="p-3">凶案涉事導致之鉅額現金遺失。</td>
+                                    <td class="p-3 font-mono text-xs whitespace-nowrap">5月13日 02:15 AM</td>
+                                    <td class="p-3">財務部門已向保險公司報備。</td>
+                                    <td class="p-3">保險箱經勘查確認處於「解鎖機制啟動」狀態，門虛掩。</td>
+                                </tr>
+                                <tr>
+                                    <!-- 強制不換行 -->
+                                    <td class="p-3 font-bold text-orange-800 bg-orange-50/50 whitespace-nowrap">二次損失</td>
+                                    <td class="p-3">嫌疑犯潛回現場的盜竊行為。</td>
+                                    <td class="p-3 font-mono text-xs whitespace-nowrap">5月13日後</td>
+                                    <td class="p-3">少量流動資金及重要行政文件遺失。</td>
+                                    <td class="p-3">現場無暴力破壞痕跡。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-gray-200 my-8 w-1/2 mx-auto">
+
+                <!-- 第三部分 -->
+                <section class="mb-10">
+                    <h4 class="text-lg font-bold mb-4 flex items-center text-[#003366]">
+                        <span class="mr-2">三、</span> 遺失物品清點與追蹤 (Missing Assets Inventory)
+                    </h4>
+                    <p class="pl-0 md:pl-8 mb-6 text-justify">
+                        以下為本次二次損失事件中，被潛逃嫌疑犯（Ali Khan）帶離現場的物品清單：
+                    </p>
+
+                    <div class="overflow-x-auto pl-0 md:pl-8">
+                        <table class="notice-table w-full text-sm text-left border border-gray-300">
+                            <thead>
+                                <tr>
+                                    <th class="p-3 bg-gray-100 text-gray-700 w-1/6">Item Code<br><span class="text-xs font-normal text-gray-500">(內部編號)</span></th>
+                                    <th class="p-3 bg-gray-100 text-gray-700 w-1/3">Asset Description<br><span class="text-xs font-normal text-gray-500">(資產描述)</span></th>
+                                    <th class="p-3 bg-gray-100 text-gray-700 w-1/6">Final Status<br><span class="text-xs font-normal text-gray-500">(最終狀態)</span></th>
+                                    <th class="p-3 bg-gray-100 text-gray-700 w-1/3">律師備註 (Legal Note)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="p-3 font-mono font-bold whitespace-nowrap">A-7782</td>
+                                    <td class="p-3">重要行政文件檔案<br><span class="text-xs text-gray-500 italic">(Important Admin Document File)</span></td>
+                                    <!-- 強制不換行 -->
+                                    <td class="p-3 text-red-600 font-bold bg-red-50/30 whitespace-nowrap">MISSING (丟失)</td>
+                                    <td class="p-3">該檔案包含嫌疑犯的身份證件。需向入境處通報。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono font-bold whitespace-nowrap">CASH-I002</td>
+                                    <td class="p-3">流動備用金<br><span class="text-xs text-gray-500 italic">(Small Cash Reserve)</span></td>
+                                    <!-- 強制不換行 -->
+                                    <td class="p-3 text-red-600 font-bold bg-red-50/30 whitespace-nowrap">MISSING (丟失)</td>
+                                    <td class="p-3">港幣 3,500 元（約），確認被用於逃亡。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 第四部分 -->
+                <section class="mb-12">
+                    <h4 class="text-lg font-bold mb-4 flex items-center text-[#003366]">
+                        <span class="mr-2">四、</span> 法團結論與後續行動 (Conclusion & Action)
+                    </h4>
+                    <div class="pl-0 md:pl-8 space-y-5">
+                        <div class="flex items-start">
+                            <!-- 強制不換行 -->
+                            <span class="font-bold mr-2 text-gray-900 whitespace-nowrap text-base">1. 法律定性：</span>
+                            <span class="text-gray-700 leading-relaxed">警方已將該案定性為 “謀殺以及逃犯返回現場行竊”。本法團將配合警方追蹤嫌疑犯 Ali Khan 的國際行踪。</span>
+                        </div>
+                        <div class="flex items-start">
+                            <!-- 強制不換行 -->
+                            <span class="font-bold mr-2 text-gray-900 whitespace-nowrap text-base">2. 安保升級：</span>
+                            <span class="text-gray-700 leading-relaxed">鑒於電梯和樓宇結構造成的延誤問題，法團將立即增設 C/E 座 17 樓的定點保安巡邏，並研究是否能優化電梯調度系統。</span>
+                        </div>
+                        <div class="flex items-start">
+                            <!-- 強制不換行 -->
+                            <span class="font-bold mr-2 text-gray-900 whitespace-nowrap text-base">3. 物業價值：</span>
+                            <span class="text-gray-700 leading-relaxed">本次事件屬單一個體犯罪，不影響整體大廈的安全評級。</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 公文結尾簽署區 (簡化版) -->
+                <div class="mt-24 flex justify-end pr-8">
+                    <div class="text-right space-y-2">
+                        <p class="font-bold text-xl text-black font-serif tracking-[0.2em]">環球大廈</p>
+                        <p class="font-bold text-xl text-black font-serif tracking-[0.2em]">物業管理處</p>
+                    </div>
+                </div>
+
+            </article>
+            <!-- 公文內容結束 -->
+        </div>
+
+        <!-- 下載/打印按鈕 (功能裝飾) -->
+        <div class="max-w-4xl mx-auto mt-6 flex justify-end space-x-4 no-print">
+            <button onclick="window.print()" class="flex items-center space-x-2 text-gray-600 hover:text-[#003366] transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                <span>列印本頁 (Print)</span>
+            </button>
+            <button class="flex items-center space-x-2 text-gray-400 cursor-not-allowed">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>下載 PDF</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- [虛構部分] 網站頁腳 -->
+    <footer class="bg-[#2d3748] text-gray-400 py-8 no-print">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <h5 class="text-white font-bold mb-3">聯絡資訊</h5>
+                <p>地址：香港油尖旺區尖沙咀 彌敦道 45A 號 C 座 17 樓，環球大廈 (Global Mansions)</p>
+                <p>電話：(852) 2123 4567</p>
+                <p>傳真：(852) 2123 4568</p>
+                <p>電郵：info@globalmansions-hk.com</p>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-3">快速連結</h5>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white">物業管理規章</a></li>
+                    <li><a href="#" class="hover:text-white">裝修申請指引</a></li>
+                    <li><a href="#" class="hover:text-white">緊急事故應變</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-3">版權聲明</h5>
+                <p>&copy; 2008 環球大廈物業管理處 (OPC). 版權所有。</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

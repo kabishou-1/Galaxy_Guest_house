@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Guest House - Center Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card-container {
+            width: 600px;
+            height: 350px;
+            background: transparent;
+            border: 5px ridge #a890b0;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* --- 核心特效：Web 1.0 金属字 --- */
+        .metal-text {
+            /* 模拟金属光泽反射的渐变 */
+            background: linear-gradient(
+                180deg, 
+                #555555 0%, 
+                #ffffff 48%, 
+                #8a7a9a 50%, 
+                #a0a0a0 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            
+            /* 描边和投影 */
+            -webkit-text-stroke: 1px #4a4a4a;
+            filter: drop-shadow(3px 3px 0px #000000);
+        }
+
+        /* 1. 中文标题：宋体 + 粗体 */
+        .chinese-name {
+            font-family: "SimSun", "宋体", "MingLiU", serif;
+            font-weight: 900; /* 最粗 */
+            font-size: 42px;  /* 稍微加大 */
+            letter-spacing: 10px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        /* 2. 英文标题：American Uncial (Uncial Antiqua) */
+        .english-name {
+            font-family: 'Uncial Antiqua', cursive;
+            font-size: 48px;
+            margin: 0 0 25px 0;
+            line-height: 1;
+            text-transform: capitalize;
+        }
+
+        /* 分割线 */
+        .divider {
+            width: 80%;
+            height: 2px;
+            background-color: #800080;
+            border-bottom: 1px solid #fff;
+            margin-bottom: 10px;
+        }
+
+        /* 3. 正文/地址：Times New Roman */
+        .address-block {
+            font-family: "Times New Roman", serif;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #000; /* 正文保持纯黑，清晰可读 */
+            font-weight: bold;
+            text-shadow: 0px 1px 0px rgba(255,255,255,0.6); /* 微微的凹陷感 */
+        }
+
+        .contact-info {
+            margin-top: 15px;
+            font-family: "Times New Roman", serif;
+            font-size: 14px;
+            font-weight: bold;
+            color: #000;
+            text-shadow: 0px 1px 0px rgba(255,255,255,0.6);
+        }
+        
+        /* 电话和传真之间的间隔 */
+        .contact-info span {
+            margin: 0 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        
+        <div class="chinese-name metal-text">銀 河 賓 館</div>
+        
+        <div class="english-name metal-text">Galaxy Guest House</div>
+        
+        <div class="divider"></div>
+
+        <div class="address-block">
+            香港油尖旺区尖沙咀彌敦道45A號環球大廈C座17樓<br>
+            <span style="text-transform: uppercase; font-size: 12px;">
+                17/F, BLOCK C, GLOBAL MANSIONS,<br> 
+                45A NATHAN ROAD, TSIM SHA TSUI, KLN, H.K.
+            </span>
+        </div>
+
+        <div class="contact-info">
+            <span>TEL: (852) 2345 6789</span>
+            <span>FAX: (852) 2345 6780</span>
+        </div>
+
+    </div>
+
+</body>
+</html>

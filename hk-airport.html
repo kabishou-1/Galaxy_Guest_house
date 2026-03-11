@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hong Kong International Airport</title>
+<style>
+body{font-family: Helvetica, Arial, sans-serif; margin:0; background:#fff; color:#111}
+.top{background:#0a3b6d; color:#fff; padding:12px 16px;}
+.top .brand{font-weight:700}
+.nav{display:flex; gap:12px; padding:8px 16px; background:#f4f6f8; border-bottom:1px solid #e2e6ea}
+.nav a{color:#0a3b6d; text-decoration:none; font-size:14px}
+.wrap{max-width:880px; margin:0 auto; padding:16px}
+.panel{background:#fafbfc; border:1px solid #e6eaee; border-radius:8px; padding:12px; margin-bottom:12px}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.muted{color:#666; font-size:12px}
+.hkt{font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><span class="brand">HKIA • Hong Kong International Airport</span></div>
+<div class="nav">
+  <a href="#flights">Flights</a>
+  <a href="#guide">Passenger Guide</a>
+  <a href="#transport">Transport</a>
+  <a href="#shop">Shop &amp; Dine</a>
+  <a href="#relax">Relax &amp; Fun</a>
+</div>
+<div class="wrap">
+  <div class="panel">
+    <div><span class="hkt">HKT</span> <span class="muted">• Time</span> 18:18</div>
+    <div>Weather: Mainly Cloudy • 20°C</div>
+  </div>
+  <div class="grid">
+    <div class="panel" id="flights">
+      <strong>Flights</strong>
+      <div class="muted">Arrivals • Departures • Airlines Information</div>
+    </div>
+    <div class="panel" id="guide">
+      <strong>Passenger Guide</strong>
+      <div class="muted">Arrivals • Departures • Transfer • Security • Facilities</div>
+    </div>
+    <div class="panel" id="transport">
+      <strong>Transport</strong>
+      <div class="muted">Airport Express • Bus • Taxi</div>
+    </div>
+    <div class="panel" id="shop">
+      <strong>Shop &amp; Dine</strong>
+      <div class="muted">Duty Free • Restaurants</div>
+    </div>
+    <div class="panel" id="relax">
+      <strong>Relax &amp; Fun</strong>
+      <div class="muted">Lounges • Kids Zone</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

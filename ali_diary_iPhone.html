@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali's Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/f2a04e8e0f.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="iOS.css.checkbox.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="iOS.css.checkbox.js"></script>
+    <style>
+        body {
+            background-color: #fff; /* Changed to white */
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- IPHONE CHASSIS --- */
+        .iphone-border {
+            background-image: linear-gradient(to left, #EEE, #333, #333, #777, #aaa, #aaa, #aaa, #aaa, #aaa, #aaa, #aaa, #aaa, #aaa, #aaa, #aaa, #aaa, #aaa, #777, #222, #222, #111, #AAA);
+            border-right: solid 2px #444;
+            border-left: solid 2px #777;
+            border-bottom: solid 1px #777;
+            height: 49rem;
+            width: 27rem;
+            position: relative;
+            border-radius: 78px;
+            transition: .5s;
+            -webkit-box-reflect: below 2px linear-gradient(to bottom, rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.4));
+            flex-shrink: 0;
+        }
+
+        .iphone {
+            background-color: #111;
+            background-image: linear-gradient(55deg, #111 62%, #222 61%, #2E2E2E 85%);
+            border: solid 6px #e9e9e9;
+            outline: solid 1px #444;
+            height: 97%;
+            width: 94%;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 75px;
+            overflow: hidden;
+        }
+
+        .speaker {
+            background-color: #555;
+            background-image: radial-gradient(#777, .7px, transparent);
+            background-size: 2.9px 2.9px;
+            background-position: 2.9px 2.9px;
+            border-top: solid 6.5px #000;
+            border-right: solid 6.5px #000;
+            border-bottom: solid 6px #333;
+            border-left: solid 6px #444;
+            height: .45rem;
+            width: 4.25rem;
+            position: absolute;
+            left: 50%;
+            top: 8%;
+            transform: translate(-50%, -50%);
+            border-radius: 100px;
+            z-index: 10;
+        }
+
+        .screen {
+            background-image: linear-gradient(55deg, rgba(17, 17, 17, 0.03) 64%, rgba(250, 250, 250, 0.1) 67%, rgba(245, 245, 245, 0.05) 85%);
+            height: 70%;
+            width: 89%;
+            position: relative;
+            border: solid 5px #353535;
+            border-radius: 5px;
+            margin: 0 auto;
+            top: 15%;
+            background-color: #fff;
+            overflow: hidden;
+        }
+
+        .button {
+            background-color: #000;
+            background-image: radial-gradient(circle at top, #000 69%, #222 69%, #999 100%);
+            height: 4.8rem;
+            width: 4.8rem;
+            position: absolute;
+            left: 50.5%;
+            top: 92.5%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .button:active {
+            filter: brightness(0.8);
+        }
+
+        .icon {
+            border: 2px solid #999;
+            position: relative;
+            height: 23px;
+            width: 23px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 7px;
+        }
+
+        /* --- TOP BAR --- */
+        .iphone-info {
+            height: 25px;
+            width: 100%;
+            background-color: #000;
+            position: relative;
+            z-index: 2;
+            padding: 2px 5px;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+            color: #bbb;
+            font-weight: 700;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .signal {
+            display: flex;
+            align-items: flex-end;
+            height: 14px;
+            margin-right: 5px;
+        }
+
+        .bar {
+            width: 3px;
+            background-color: #bbb;
+            margin-right: 1px;
+        }
+        .one { height: 20%; }
+        .two { height: 40%; }
+        .three { height: 60%; }
+        .four { height: 80%; }
+        .five { height: 100%; }
+
+        .three-g {
+            margin-left: 5px;
+        }
+
+        .time {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .iphone-info .fa-bluetooth-b {
+            margin-left: auto;
+            margin-right: 10px;
+            font-size: 10px;
+        }
+
+        .iphone-info .fa-battery-full {
+            font-size: 14px;
+            margin-right: 5px;
+        }
+
+
+        /* --- DASHBOARD & NOTEPAD --- */
+        .dashboard {
+            height: calc(100% - 25px); /* Subtract top bar */
+            width: 100%;
+            position: relative;
+        }
+
+        .header {
+            height: 44px;
+            width: 100%;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            background-color: #5e3c33;
+            background-image: linear-gradient(#8c5e53 2%, #5e3c33 50%, #4a2f28 100%);
+            position: absolute;
+            z-index: 5;
+            font-family: 'Roboto', sans-serif;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            outline: 1px solid #402d28;
+            height: 28px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+            border-radius: 5px;
+            background: linear-gradient(#7c5248, #5e3c33);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+
+        .back-btn {
+            border-left: 1px solid #402d28;
+            position: relative;
+            margin-left: 5px;
+        }
+        
+        .back-btn::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #7c5248, #5e3c33); 
+            transform: rotate(45deg);
+            z-index: -1;
+            border-radius: 2px;
+            border-bottom: 1px solid #402d28;
+            border-left: 1px solid #402d28;
+        }
+
+        .note-title {
+            font-size: 16px;
+            font-weight: 700;
+            text-shadow: 0 -1px 0 rgba(0,0,0,0.5);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .btn-container .btn {
+            width: 25px; 
+            padding: 0;
+        }
+
+        .notepad {
+            background-color: #ffffb8;
+            background-image: linear-gradient(#fdffcf 10%, #f5f7b5 70%, #fdffcf 100%);
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            padding-top: 44px; /* Push down for header */
+            box-sizing: border-box;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            /* Reverted to original fonts */
+            font-family: 'Helvetica', 'Arial', sans-serif;
+        }
+
+        .h-lines {
+            background: repeating-linear-gradient(180deg, transparent, transparent 29px, #d1d1d1 30px);
+            min-height: 100%;
+            width: 100%;
+            position: relative;
+            padding-bottom: 50px;
+        }
+
+        .v-lines {
+            background: linear-gradient(90deg, transparent 30px, #ff9999 31px, transparent 32px, transparent 35px, #ff9999 36px, transparent 37px);
+            min-height: 100%;
+            padding-left: 45px; /* Offset for text */
+            padding-right: 15px;
+            padding-top: 15px;
+            box-sizing: border-box;
+        }
+
+        .notepad-header {
+            display: flex;
+            justify-content: space-between;
+            color: #8e8e8e;
+            font-size: 12px;
+            font-family: Helvetica, Arial, sans-serif;
+            margin-bottom: 10px;
+            padding-right: 10px;
+        }
+
+        /* --- ALI'S DIARY CONTENT STYLES --- */
+        .diary-entry {
+            margin-bottom: 30px;
+            color: #333;
+            line-height: 30px; /* Matches grid lines */
+            font-size: 18px;
+        }
+
+        .diary-entry h2 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            color: #000;
+            display: inline-block;
+            line-height: 30px;
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            font-family: Helvetica, Arial, sans-serif;
+            font-style: italic;
+            line-height: 30px;
+        }
+
+        
+
+        .diary-text {
+            white-space: pre-wrap; /* Preserves Ali's line breaks */
+        }
+
+        .urgent {
+            color: inherit;
+            font-weight: normal;
+        }
+
+        .climax {
+            font-weight: normal;
+            font-size: 18px;
+            text-transform: none;
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 3px;
+        }
+
+        /* --- RESPONSIVE SCALING --- */
+        @media (max-width: 500px), (max-height: 850px) {
+            .iphone-border {
+                transform: scale(0.65);
+                transform-origin: center center;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .iphone-border {
+                transform: scale(0.55);
+            }
+        }
+        .home {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(135deg, #0f2027, #203a43 50%, #2c5364);
+            display: none;
+        }
+        .home .springboard {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 40px;
+            bottom: 100px;
+            padding: 12px 16px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px 12px;
+        }
+        .app-item {
+            text-align: center;
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            font-size: 12px;
+            user-select: none;
+        }
+        .app-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 6px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.35);
+        }
+        .app-icon i { color: #fff; font-size: 26px; }
+        .icon-notes { background: linear-gradient(135deg,#ffce5b,#f7b733); }
+        .icon-photos { background: radial-gradient(circle,#ffd86b,#fc5c7d); }
+        .icon-music { background: linear-gradient(135deg,#8A2387,#E94057 60%,#F27121); }
+        .icon-store { background: linear-gradient(135deg,#56CCF2,#2F80ED); }
+        .icon-safari { background: linear-gradient(135deg,#00c6ff,#0072ff); }
+        .icon-settings { background: linear-gradient(135deg,#8e9eab,#4b6cb7); }
+        .icon-messages { background: linear-gradient(135deg,#00b09b,#96c93d); }
+        .icon-camera { background: linear-gradient(135deg,#232526,#414345); }
+        .icon-safari {
+            background-image: url('examples/tab-search.png'), linear-gradient(135deg,#00c6ff,#0072ff);
+            background-repeat: no-repeat, no-repeat;
+            background-position: center, center;
+            background-size: 60%, 100% 100%;
+        }
+        .icon-store {
+            background-image: url('examples/tab-basket.png'), linear-gradient(135deg,#56CCF2,#2F80ED);
+            background-repeat: no-repeat, no-repeat;
+            background-position: center, center;
+            background-size: 60%, 100% 100%;
+        }
+        .icon-messages {
+            background: linear-gradient(135deg,#00b09b,#96c93d);
+        }
+        .icon-photos {
+            background-image: url('examples/basics/placeholder.png'), radial-gradient(circle,#ffd86b,#fc5c7d);
+            background-repeat: no-repeat, no-repeat;
+            background-position: center, center;
+            background-size: 60%, 100% 100%;
+        }
+        .icon-camera {
+            background-image: url('examples/basics/placeholder.png'), linear-gradient(135deg,#232526,#414345);
+            background-repeat: no-repeat, no-repeat;
+            background-position: center, center;
+            background-size: 60%, 100% 100%;
+        }
+        .icon-music {
+            background: linear-gradient(135deg,#8A2387,#E94057 60%,#F27121);
+        }
+        .icon-notes {
+            background-image: url('examples/tab-all.png'), linear-gradient(135deg,#ffce5b,#f7b733);
+            background-repeat: no-repeat, no-repeat;
+            background-position: center, center;
+            background-size: 60%, 100% 100%;
+        }
+        .icon-calculator {
+            background-image: url('iosSpaceCalculatorMaster/retro-graphics/Retro-Calc.png'), linear-gradient(135deg,#1f2937,#374151);
+            background-repeat: no-repeat, no-repeat;
+            background-position: center, center;
+            background-size: 60%, 100% 100%;
+        }
+        .dock {
+            position: absolute;
+            left: 50%;
+            bottom: 14px;
+            transform: translateX(-50%);
+            width: 86%;
+            height: 72px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.35);
+        }
+        .dock .app-icon { width: 54px; height: 54px; margin: 0; }
+        .view { position: absolute; inset: 0; display: none; }
+        .view .content { position: absolute; top: 44px; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; }
+        .photos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; }
+        .photo { border-radius: 10px; height: 76px; box-shadow: 0 4px 8px rgba(0,0,0,0.25); overflow: hidden; }
+        .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .photo.active { outline: 2px solid rgba(255,255,255,0.6); }
+        .settings-list { padding: 10px; }
+        .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(0,0,0,0.1); color: #333; font-family: Helvetica, Arial, sans-serif; }
+        .lightbox { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; }
+        .lightbox img { max-width: 90%; max-height: 80%; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,0.5); }
+        .lightbox .nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 28px; color: #fff; cursor: pointer; padding: 12px; }
+        .lightbox .prev { left: 16px; }
+        .lightbox .next { right: 16px; }
+        .lightbox .close { position: absolute; top: 10px; right: 14px; font-size: 22px; color: #fff; cursor: pointer; }
+        .music-ui { padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: #000; }
+        .album-art { width: 200px; height: 200px; border: 1px solid #444; box-shadow: 0 12px 32px rgba(255,255,255,0.12); background-size: cover; background-position: center; margin-bottom: 24px; }
+        .song-info { text-align: center; color: #fff; margin-bottom: 20px; }
+        .song-title { font-size: 18px; font-weight: 700; }
+        .song-artist { font-size: 14px; color: #bbb; }
+        .progress { width: 80%; height: 4px; background: #222; border-radius: 2px; overflow: hidden; margin: 10px 0 20px; }
+        .progress .fill { width: 0%; height: 100%; background: #888; }
+        .controls { display: flex; align-items: center; gap: 28px; }
+        .ctrl-btn { color: #fff; font-size: 24px; cursor: pointer; opacity: .85; }
+        .ctrl-btn:hover { opacity: 1; }
+        .play-pause { font-size: 38px; }
+        .messages-list { padding: 12px; }
+        .bubble { max-width: 75%; padding: 10px 12px; border-radius: 16px; margin: 8px 12px; font-family: Helvetica, Arial, sans-serif; line-height: 1.4; display: inline-block; color: #111; }
+        .bubble.me { background: #dbeafe; align-self: flex-end; }
+        .bubble.other { background: #fff; border: 1px solid #d1d1d6; align-self: flex-start; }
+        .bubble img { max-width: 60%; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.25); display: block; }
+        .messages-list-view { padding: 12px; max-width: 280px; margin: 0 auto; }
+        .contact-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; margin: 0 12px; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.15); }
+        .contact-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: #4b6cb7; margin-left: -6px; }
+        .contact-meta { flex: 1; color: #000; }
+        .contact-name { font-weight: 700; font-size: 14px; color: #000; }
+        .contact-preview { font-size: 13px; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .messages-detail-view { display: none; height: 100%; }
+        #view-messages.show-detail .messages-list-view { display: none; }
+        #view-messages.show-detail .messages-detail-view { display: block; }
+        .date-sep { text-align: center; font-size: 12px; color: #999; margin: 8px 0; align-self: center; }
+        .thread { padding: 12px; display: flex; flex-direction: column; }
+        .safari-frame { width: 100%; height: 100%; border: 0; }
+        /* --- Safari UI --- */
+        .safari-ui { background: linear-gradient(to bottom, #dcdcdc, #bababa); border-bottom: 1px solid #888; padding: 6px; height: 38px; box-sizing: border-box; position: absolute; top: 44px; width: 100%; z-index: 10; }
+        .url-bar { background: #fff; border: 1px solid #777; border-radius: 4px; height: 100%; display: flex; align-items: center; padding: 0 6px; font-family: Arial, sans-serif; font-size: 11px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.1); }
+        .url-text { flex: 1; color: #333; overflow: hidden; white-space: nowrap; }
+        .refresh-icon { color: #555; font-weight: bold; cursor: pointer; }
+
+        /* --- Safari Content Viewport --- */
+        .safari-viewport { background: #fff; position: absolute; top: 82px; bottom: 0; width: 100%; overflow-y: auto; font-family: "Times New Roman", Times, serif; color: #000; }
+        .web-page { padding: 10px; line-height: 1.4; font-size: 15px; }
+        .hidden-page { display: none; }
+        .link-blue { color: #0000EE; text-decoration: underline; cursor: pointer; }
+        .link-blue:active { color: red; }
+
+        /* --- Google Page --- */
+        .g-branding { font-size: 28px; font-family: serif; text-align: center; margin: 20px 0 10px; }
+        .search-fake { text-align: center; margin-bottom: 25px; }
+        .search-fake input { width: 60%; font-size: 14px; border: 1px solid #ccc; }
+        .search-fake button { font-size: 13px; background: #eee; border: 1px solid #999; }
+        .wap-box { background: #f5f5f5; border: 1px solid #ddd; padding: 10px; }
+        .wap-title { font-family: Arial; font-size: 13px; margin-bottom: 5px; }
+        .link-item { margin-bottom: 8px; cursor: pointer; }
+        .bullet { display: none; }
+        .link-text { color: #0000EE; text-decoration: underline; }
+        .new-badge { background: red; color: white; font-size: 9px; padding: 1px 3px; font-family: Arial; }
+        .g-footer { text-align: center; font-size: 11px; color: #666; margin-top: 40px; font-family: Arial; }
+
+        /* --- Sub-Pages Header Styles --- */
+        .site-header { color: #fff; padding: 5px; font-weight: bold; font-family: Arial; font-size: 13px; margin: -10px -10px 15px -10px; }
+        .blue-bg { background: #003399; }
+        .gray-bg { background: #555; }
+        .dark-bg { background: #000033; }
+
+        /* --- News Content --- */
+        .headline { margin: 0 0 5px 0; font-size: 20px; font-family: Arial; }
+        .timestamp { color: #666; font-size: 11px; margin-bottom: 15px; }
+        .alert-box { border: 2px solid #cc0000; background: #fff5f5; padding: 8px; margin: 15px 0; font-size: 14px; }
+
+        /* --- Flight Table --- */
+        .flight-controls { background: #eee; padding: 5px; font-family: monospace; border-bottom: 1px solid #ccc; }
+        .flight-table { width: 100%; border-collapse: collapse; font-family: monospace; font-size: 13px; margin-top: 10px; }
+        .flight-table td { padding: 4px; border-bottom: 1px solid #ddd; }
+        .flight-table .th { font-weight: bold; background: #f0f0f0; }
+        .target-flight { background: #e6ffe6; }
+        .small-text { font-size: 11px; color: #555; margin-top: 15px; font-style: italic; }
+
+        /* --- Forum Items --- */
+        .forum-item { border-bottom: 1px solid #eee; padding: 8px 0; }
+        .f-title { font-weight: bold; font-size: 14px; }
+        .f-meta { font-size: 10px; color: #666; }
+        .f-preview { font-size: 12px; color: #333; margin-top: 2px; }
+        .dashboard .btn-container { display: none; }
+        .header .note-title { position: absolute; left: 50%; transform: translateX(-50%); }
+        .header .back-btn { position: relative; z-index: 1; }
+        .header .btn-container { position: relative; z-index: 1; }
+        /* 定位第二行应用图标容器（适配多数APP图标布局的类名，若实际类名不同可替换） */
+        /* 核心参数：margin-top（负值越大，上移越多）、padding-top（可选，辅助微调） */
+        .app-row-second,
+        .app-grid > div:nth-child(2) {
+          margin-top: -8px;
+          padding-top: 0;
+          position: relative;
+        }
+
+        /* 针对当前页面结构的第二行图标容器 */
+        .home .springboard .app-item:nth-child(5),
+        .home .springboard .app-item:nth-child(6),
+        .home .springboard .app-item:nth-child(7),
+        .home .springboard .app-item:nth-child(8) {
+          margin-top: -8px;
+          padding-top: 0;
+          position: relative;
+        }
+
+        /* 若图标是独立元素（如.icon类），可叠加此指令精准调整图标本身 */
+        .app-row-second .icon { transform: translateY(-3px); }
+        .home .springboard .app-item:nth-child(5) .app-icon,
+        .home .springboard .app-item:nth-child(6) .app-icon,
+        .home .springboard .app-item:nth-child(7) .app-icon,
+        .home .springboard .app-item:nth-child(8) .app-icon { transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+<div class="iphone-border">
+    <div class="iphone">
+        <div class="speaker"></div>
+        <div class="screen">
+            <div class="iphone-info">
+                <div class="signal">
+                    <div class="bar one"></div>
+                    <div class="bar two"></div>
+                    <div class="bar three"></div>
+                    <div class="bar four"></div>
+                    <div class="bar five"></div>
+                </div>
+                <div>AT&T</div>
+                <div class="three-g">3G</div>
+                <div class="time">18:52 PM</div>
+                <i class="fa-brands fa-bluetooth-b"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+            <div class="home">
+                <div class="springboard">
+                    <div class="app-item" id="app-notes">
+                        <div class="app-icon icon-notes"><i class="fa-regular fa-note-sticky"></i></div>
+                        <div>Notes</div>
+                    </div>
+                    <div class="app-item" id="app-photos">
+                        <div class="app-icon icon-photos"><i class="fa-solid fa-photo-film"></i></div>
+                        <div>Photos</div>
+                    </div>
+                    <div class="app-item" id="app-music">
+                        <div class="app-icon icon-music"><i class="fa-solid fa-music"></i></div>
+                        <div>Music</div>
+                    </div>
+                    <div class="app-item">
+                        <div class="app-icon icon-store"><i class="fa-solid fa-store"></i></div>
+                        <div>Store</div>
+                    </div>
+                    <div class="app-item" id="app-safari">
+                        <div class="app-icon icon-safari"><i class="fa-regular fa-compass"></i></div>
+                        <div>Safari</div>
+                    </div>
+                    <div class="app-item" id="app-settings">
+                        <div class="app-icon icon-settings"><i class="fa-solid fa-gear"></i></div>
+                        <div>Settings</div>
+                    </div>
+                    <div class="app-item" id="app-messages">
+                        <div class="app-icon icon-messages"><i class="fa-regular fa-message"></i></div>
+                        <div>Message</div>
+                    </div>
+                    <div class="app-item">
+                        <div class="app-icon icon-camera"><i class="fa-solid fa-camera"></i></div>
+                        <div>Camera</div>
+                    </div>
+                </div>
+                <div class="dock">
+                    <div class="app-icon icon-safari"><i class="fa-regular fa-compass"></i></div>
+                    <div class="app-icon icon-music"><i class="fa-solid fa-music"></i></div>
+                    <div class="app-icon icon-messages"><i class="fa-regular fa-message"></i></div>
+                    <div class="app-icon icon-settings"><i class="fa-solid fa-gear"></i></div>
+                </div>
+            </div>
+            <div class="view" id="view-photos">
+                <div class="header">
+                    <div class="back-btn btn" id="photos-back">Home</div>
+                    <div class="note-title">Photos</div>
+                    <div class="btn-container"></div>
+                </div>
+                <div class="content">
+                    <div class="photos-grid">
+                        
+                    </div>
+                    <div class="lightbox" id="photos-lightbox">
+                        <div class="nav prev" id="photos-prev">‹</div>
+                        <img id="photos-large" src="">
+                        <div class="nav next" id="photos-next">›</div>
+                        <div class="close" id="photos-close">✕</div>
+                    </div>
+                </div>
+            </div>
+            <div class="view" id="view-settings">
+                <div class="header">
+                    <div class="back-btn btn" id="settings-back">Home</div>
+                    <div class="note-title">Settings</div>
+                    <div class="btn-container"></div>
+                </div>
+                <div class="content">
+                    <div class="settings-list">
+                        <div class="setting-row"><span>Airplane Mode</span><input type="checkbox" id="set-airplane"></div>
+                        <div class="setting-row"><span>Wi‑Fi</span><input type="checkbox" id="set-wifi" checked></div>
+                        <div class="setting-row"><span>Bluetooth</span><input type="checkbox" id="set-bt"></div>
+                        <div class="setting-row"><span>Do Not Disturb</span><input type="checkbox" id="set-dnd"></div>
+                        <div class="setting-row"><span>Sounds</span><input type="checkbox" id="set-sounds" checked></div>
+                    </div>
+                </div>
+            </div>
+            <div class="view" id="view-music">
+                <div class="header">
+                    <div class="back-btn btn" id="music-back">Home</div>
+                    <div class="note-title">Music</div>
+                    <div class="btn-container"></div>
+                </div>
+                <div class="content">
+                    <div class="music-ui">
+                        <div class="album-art" id="album-art" style="background-image:url('images/song1.jpg')"></div>
+                        <div class="song-info">
+                            <div class="song-title" id="song-title">Song Title</div>
+                            <div class="song-artist" id="song-artist">Artist Name</div>
+                        </div>
+                        <div class="progress"><div class="fill" id="progress-fill"></div></div>
+                        <div class="controls">
+                            <i class="fa-solid fa-backward-step ctrl-btn" id="btn-prev"></i>
+                            <i class="fa-solid fa-pause ctrl-btn play-pause" id="btn-toggle"></i>
+                            <i class="fa-solid fa-forward-step ctrl-btn" id="btn-next"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="view" id="view-messages">
+                <div class="header">
+                    <div class="back-btn btn" id="messages-back">Home</div>
+                    <div class="note-title" id="messages-title">Message</div>
+                    <div class="btn-container"></div>
+                </div>
+                <div class="content">
+                    <div class="messages-list-view" id="messages-list-view"></div>
+                    <div class="messages-detail-view" id="messages-detail-view">
+                        <div class="thread" id="messages-thread"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="view" id="view-safari">
+                <div class="header">
+                    <div class="back-btn btn" id="safari-back">Home</div>
+                    <div class="note-title">Safari</div>
+                    <div class="btn-container"></div>
+                </div>
+                
+                <div class="safari-ui">
+                    <div class="url-bar">
+                        <div class="url-text" id="fake-url"> `http://www.google.com/m</div>`
+                        <div class="refresh-icon">↻</div>
+                    </div>
+                </div>
+
+                <div class="safari-viewport">
+                    
+                    <div class="web-page" id="page-home">
+                        <div class="g-branding">
+                            <span style="color:#1a0dab">G</span><span style="color:#d62d20">o</span><span style="color:#f4b400">o</span><span style="color:#1a0dab">g</span><span style="color:#009925">l</span><span style="color:#d62d20">e</span>
+                        </div>
+                        <div class="search-fake">
+                            <input type="text" value="passport help" readonly>
+                            <button>Search</button>
+                        </div>
+                        <div class="wap-box">
+                            <div class="wap-title"><b>My Bookmarks</b></div>
+                            <div class="link-list">
+                                <div class="link-item" onclick="browseTo('news')"><span class="bullet">►</span> <span class="link-text">HK Today News</span> <span class="new-badge">HOT</span></div>
+                                <div class="link-item" onclick="browseTo('flights')"><span class="bullet">►</span> <span class="link-text">HKIA Flight Status</span></div>
+                                <div class="link-item" onclick="browseTo('forum')"><span class="bullet">►</span> <span class="link-text">Global Exchange</span></div>
+                            </div>
+                        </div>
+                        <div class="g-footer">©2008 Google - <span class="link-blue">Sign in</span></div>
+                    </div>
+
+                    <div class="web-page hidden-page" id="page-news">
+                        <div class="site-header blue-bg">HK TODAY [Mobile]</div>
+                        
+                        <div class="news-content">
+                            <h3 class="headline">SHOOTING INCIDENT AT TST</h3>
+                            <div class="timestamp">13 May 2008 | 09:00 HKT</div>
+                            <p><b>Location:</b> Global Mansions (45A Nathan Road, Tsim Sha Tsui, Yau Tsim Mong District)</p>
+                            <p>Police have cordoned off Block C of Global Mansions following a fatal shooting incident this morning.</p>
+                            <p>One male victim was found dead at the scene.</p>
+                            <div class="alert-box"><b>POLICE UPDATE:</b> Suspect is at large. Police are investigating the scene.</div>
+                            <p>Citizens are advised to avoid the area.</p>
+                        </div>
+                        
+                        <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+                        
+                        <div class="news-content" style="font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;">
+                            <h3 class="headline">尖沙咀槍擊案</h3>
+                            <div class="timestamp">2008年5月13日 | 09:00</div>
+                            <p><b>地點：</b>環球大廈 (油尖旺區尖沙咀彌敦道45A號)</p>
+                            <p>警方接報後已封鎖環球大廈C座。今早發生一宗致命槍擊案。</p>
+                            <p>一名男性受害者被發現倒斃於現場。</p>
+                            <div class="alert-box"><b>警方最新消息：</b>疑犯仍然在逃。警方正封鎖現場進行調查。</div>
+                            <p>建議市民暫時避開該區域。</p>
+                        </div>
+                        
+                        <div class="nav-links">
+                            <span class="link-blue" onclick="browseTo('home')">&lt; Back to Google</span>
+                        </div>
+                    </div>
+
+                    <div class="web-page hidden-page" id="page-flights">
+                        <div class="site-header gray-bg">HKIA Flight Info</div>
+                        <div class="flight-controls"><b>Search:</b> Lahore (LHE)</div>
+                        <table class="flight-table">
+                            <tr class="th"><td>Flight</td><td>Time</td><td>Status</td></tr>
+                            <tr><td>CX409</td><td>18:00</td><td>Departed</td></tr>
+                            <tr class="target-flight"><td><b>PK762</b></td><td><b>19:00</b></td><td><b>Scheduled</b></td></tr>
+                            <tr><td>KA802</td><td>20:15</td><td>Delayed</td></tr>
+                        </table>
+                        <div class="small-text">* Gate closes 20 mins before departure.<br>* Please have your passport ready.</div>
+                        <hr>
+                        <div class="nav-links">
+                            <span class="link-blue" onclick="browseTo('home')">&lt; Back to Google</span> | <span class="link-blue">[Refresh]</span>
+                        </div>
+                    </div>
+                    
+                    <div class="web-page hidden-page" id="page-forum">
+                        <div class="site-header dark-bg">Global Exchange</div>
+                        <div class="forum-list">
+                            <div class="forum-item">
+                                <div class="f-title link-blue">Selling: Nokia Charger</div>
+                                <div class="f-meta">By: TechDude99 | $20 HKD</div>
+                            </div>
+                            
+                            <div class="forum-item">
+                                <div class="f-title link-blue">Police in Block C??</div>
+                                <div class="f-meta">By: Anon_Guest_02</div>
+                                <div class="f-preview">Why elevators stopped? I have to carry goods...</div>
+                            </div>
+                            
+                            <div class="forum-item">
+                                <div class="f-title link-blue">WARNING: ID Checks (Nathan Rd)</div>
+                                <div class="f-meta">By: CityWatcher88 | 10 mins ago</div>
+                                <div class="f-preview">Police checking papers at main exit. Stay inside if no visa!</div>
+                            </div>
+        
+                            <div class="forum-item">
+                                <div class="f-title link-blue">Need Visa Help</div>
+                                <div class="f-meta">By: VisaSeeker77</div>
+                            </div>
+        
+                            <div class="forum-item">
+                                <div class="f-title link-blue">Unlock iPhone / Jailbreak</div>
+                                <div class="f-meta">By: iPhreak_001 | 1 hour ago</div>
+                                <div class="f-preview">Software unlock available. Cydia install. Shop 55.</div>
+                            </div>
+        
+                            <div class="forum-item">
+                                <div class="f-title link-blue">Bed Space Block D - $450</div>
+                                <div class="f-meta">By: RoomMate_45 | 3 hours ago</div>
+                                <div class="f-preview">Upper bunk available. AC working. No drinking allowed.</div>
+                            </div>
+        
+                            <div class="forum-item">
+                                <div class="f-title link-blue">Best Rate for PKR today?</div>
+                                <div class="f-meta">By: MoneyMan_2k | Yesterday</div>
+                                <div class="f-preview">Western Union or local shop? Need send money urgent.</div>
+                            </div>
+                        </div>
+                        <div class="nav-links">
+                            <span class="link-blue" onclick="browseTo('home')">&lt; Back to Google</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard">
+                <div class="header">
+                    <div class="back-btn btn">Notes</div>
+                    <div class="note-title">Mera Ghar</div>
+                    <div class="btn-container">
+                        <div class="share btn"><i class="fa-solid fa-share-from-square"></i></div>
+                        <div class="trash btn"><i class="fa-solid fa-trash-can"></i></div>
+                        <div class="add btn"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                </div>
+                
+                <div class="notepad">
+                    <div class="h-lines">
+                        <div class="v-lines">
+                            
+
+                            <!-- Entry 1 -->
+                            <div class="diary-entry">
+                                <h2>Ammi</h2>
+                                <div class="meta-info">2008-04-20 10:15</div>
+                                <div class="diary-text">
+Ammi bimar hai
+Baji letter come. Ammi very sick.
+Doctor say need operation.
+I ask Boss Lau passport. He say Nahi.
+He say I owe paisa.
+Antoine say 'Himmat mat harna'.
+But I dar.
+Ammi wait me.
+Ya Allah, madad kar.</div>
+                            </div>
+
+                            <!-- Entry 2 -->
+                            <div class="diary-entry">
+                                <h2>Last Job</h2>
+                                <div class="meta-info">2008-05-12 18:23</div>
+                                <div class="diary-text">
+Ghar jaunga?
+Today Boss show police paper.
+Say police catch me. Jail.
+But he say: Tomorrow do Ek akhri kaam.
+Then give passport + ticket.
+Tonite go Block E Roof.
+He give radio. Say: Dekho the stairs.
+Kyun?
+I dont care. Just want passport.
+Tomorrow see Ammi.</div>
+                            </div>
+
+                            <!-- Entry 3 -->
+                            <div class="diary-entry">
+                                <h2>I SEE KILL</h2>
+                                <div class="meta-info">2008-05-13 12:21</div>
+                                <div class="diary-text">
+KHOON!
+I hide big Water Tank.
+I look window 109.
+Boss shout Black man.
+Boss take gun! Under table!
+Black man take gun. BANG.
+Boss khatam. Khoon floor.
+Black man take money. Look window.
+Usne mujhe dekha.
+I run. Pull bridge.
+Police come. Boss say I thief. Police kill me?
+No passport. Cant go down.
+Tank andhera. Dar lagta hai.</div>
+                            </div>
+
+                            <!-- Entry 4 -->
+                            <div class="diary-entry">
+                                <h2>Bye HK</h2>
+                                <div class="meta-info">2008-05-17 17:32</div>
+                                <div class="diary-text">
+Alvida.
+Police gone.
+Mera Passport! There! Under cookie box.
+I take passport.
+Take paisa sorry.
+Walk out. No one see.
+I go airport now. Go Lahore.
+Shukriya Antoine. Shukriya dost.
+Ali ghar go.</div>
+                            </div>
+
+                            <br><br><br> <!-- Bottom spacing -->
+
+                        </div> <!-- v-lines -->
+                    </div><!-- h-lines -->
+                </div><!-- notepad -->
+            </div><!-- dashboard -->
+        </div><!-- screen-->
+        <div class="button" id="home-button">
+            <div class="icon"></div>
+        </div>
+    </div><!-- iphone -->
+</div><!-- iphone-border -->
+
+<script>
+    const homeView = document.querySelector('.home');
+    const notesView = document.querySelector('.dashboard');
+    const photosView = document.getElementById('view-photos');
+    const settingsView = document.getElementById('view-settings');
+    const musicView = document.getElementById('view-music');
+    const messagesView = document.getElementById('view-messages');
+    const safariView = document.getElementById('view-safari');
+    function hideAll(){ homeView.style.display='none'; notesView.style.display='none'; photosView.style.display='none'; settingsView.style.display='none'; musicView.style.display='none'; messagesView.style.display='none'; safariView.style.display='none'; }
+    function showHome(){ hideAll(); homeView.style.display='block'; }
+    function showNotes(){ hideAll(); notesView.style.display='block'; }
+    function showPhotos(){ hideAll(); photosView.style.display='block'; }
+    function showSettings(){ hideAll(); settingsView.style.display='block'; }
+    function showMusic(){ hideAll(); musicView.style.display='block'; }
+    function showMessages(){ hideAll(); messagesView.style.display='block'; messagesView.classList.remove('show-detail'); const mt=document.getElementById('messages-title'); if(mt){ mt.textContent='Message'; } }
+    function showSafari(){ hideAll(); safariView.style.display='block'; }
+    document.getElementById('home-button').addEventListener('click', showHome);
+    var notesIcon = document.querySelector('#app-notes .app-icon'); if(notesIcon){ notesIcon.addEventListener('click', showNotes); }
+    var photosIcon = document.querySelector('#app-photos .app-icon'); if(photosIcon){ photosIcon.addEventListener('click', showPhotos); }
+    var settingsIcon = document.querySelector('#app-settings .app-icon'); if(settingsIcon){ settingsIcon.addEventListener('click', showSettings); }
+    var musicIcon = document.querySelector('#app-music .app-icon'); if(musicIcon){ musicIcon.addEventListener('click', showMusic); }
+    var messagesIcon = document.querySelector('#app-messages .app-icon'); if(messagesIcon){ messagesIcon.addEventListener('click', showMessages); }
+    var safariIcon = document.querySelector('#app-safari .app-icon'); if(safariIcon){ safariIcon.addEventListener('click', showSafari); }
+    document.getElementById('photos-back').addEventListener('click', showHome);
+    document.getElementById('settings-back').addEventListener('click', showHome);
+    document.getElementById('music-back').addEventListener('click', showHome);
+    document.getElementById('messages-back').addEventListener('click', showHome);
+    document.getElementById('safari-back').addEventListener('click', showHome);
+    // --- SAFARI LOGIC START ---
+    const PAGE_URLS = {
+        home: ' `http://www.google.com/m` ',
+        news: ' `http://wap.hktoday.com/news/local/id=921` ',
+        flights: ' `http://mobile.hkairport.com/status/LHE` ',
+        forum: ' `http://global-exchange.org/board/index` '
+    };
+    function browseTo(pageId){
+        const allPages = document.querySelectorAll('#view-safari .web-page');
+        allPages.forEach(p => p.classList.add('hidden-page'));
+        const targetPage = document.querySelector('#view-safari #page-' + pageId);
+        if(targetPage){ targetPage.classList.remove('hidden-page'); }
+        const urlText = document.getElementById('fake-url');
+        if(urlText && PAGE_URLS[pageId]){ urlText.textContent = PAGE_URLS[pageId]; }
+    }
+    const safariAppIcon2 = document.querySelector('#app-safari .app-icon');
+    if(safariAppIcon2){ safariAppIcon2.addEventListener('click', function(){ showSafari(); browseTo('home'); }); }
+    const dock2 = document.querySelector('.dock');
+    if(dock2){ const dockSafariIcon2 = dock2.querySelector('.icon-safari'); if(dockSafariIcon2){ dockSafariIcon2.addEventListener('click', function(){ showSafari(); browseTo('home'); }); } }
+    const refreshBtn2 = document.querySelector('.refresh-icon');
+    if(refreshBtn2){ refreshBtn2.addEventListener('click', function(){ const viewport = document.querySelector('.safari-viewport'); viewport.style.opacity = '0.5'; setTimeout(function(){ viewport.style.opacity = '1'; }, 200); }); }
+    // --- SAFARI LOGIC END ---
+    var dockEl = document.querySelector('.dock');
+    if(dockEl){
+      var dockSafari = dockEl.querySelector('.icon-safari'); if(dockSafari){ dockSafari.addEventListener('click', showSafari); }
+      var dockMusic = dockEl.querySelector('.icon-music'); if(dockMusic){ dockMusic.addEventListener('click', showMusic); }
+      var dockMessages = dockEl.querySelector('.icon-messages'); if(dockMessages){ dockMessages.addEventListener('click', showMessages); }
+      var dockSettings = dockEl.querySelector('.icon-settings'); if(dockSettings){ dockSettings.addEventListener('click', showSettings); }
+    }
+
+
+    const PHOTOS = [
+      'images/7bb5e6a3116413752dab078bc6692878.jpg',
+      'images/妈妈的背影.png'
+    ];
+    const grid = document.querySelector('#view-photos .photos-grid');
+    grid.innerHTML = PHOTOS.map((src, i) => `<div class="photo" data-index="${i}"><img src="${src}" alt="photo"></div>`).join('');
+    const lightbox = document.getElementById('photos-lightbox');
+    const large = document.getElementById('photos-large');
+    let currentIndex = 0;
+    function openLightbox(i){ currentIndex = i; large.src = PHOTOS[currentIndex]; lightbox.style.display = 'flex'; }
+    function closeLightbox(){ lightbox.style.display = 'none'; }
+    function next(){ currentIndex = (currentIndex + 1) % PHOTOS.length; large.src = PHOTOS[currentIndex]; }
+    function prev(){ currentIndex = (currentIndex - 1 + PHOTOS.length) % PHOTOS.length; large.src = PHOTOS[currentIndex]; }
+    grid.querySelectorAll('.photo').forEach(p => p.addEventListener('click', e => openLightbox(parseInt(p.dataset.index))));
+    document.getElementById('photos-close').addEventListener('click', closeLightbox);
+    document.getElementById('photos-next').addEventListener('click', next);
+    document.getElementById('photos-prev').addEventListener('click', prev);
+
+    const globalAudio = document.createElement('audio');
+    globalAudio.id = 'global-audio-player';
+    globalAudio.style.display = 'none';
+    document.body.appendChild(globalAudio);
+    const playlist = [
+      { title: '《你叫我译一首德国歌词》', artist: 'My Little Airport', src: 'examples/Music/song1.mp3', cover: 'images/song1.jpg', bg: 'linear-gradient(135deg,#0f0f0f,#202020 60%,#3a3a3a)' },
+      { title: '《天天都是礼拜天》', artist: '彭羚', src: 'examples/Music/song2.mp3', cover: 'images/song2.jpg', bg: 'linear-gradient(135deg,#10131a,#1f2a38 60%,#2b3d50)' },
+      { title: 'Stephanie Says', artist: 'The Velvet Underground', src: 'examples/Music/song3.mp3', cover: 'images/song3.jpg', bg: 'linear-gradient(135deg,#1a1010,#38201f 60%,#50302b)' }
+    ];
+    let currentSongIndex = 0;
+    const coverEl = document.getElementById('album-art');
+    const musicUI = document.querySelector('.music-ui');
+    const titleEl = document.getElementById('song-title');
+    const artistEl = document.getElementById('song-artist');
+    const progressFill = document.getElementById('progress-fill');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnToggle = document.getElementById('btn-toggle');
+    function loadSong(i){ currentSongIndex = i; const s = playlist[currentSongIndex]; globalAudio.src = s.src; coverEl.style.backgroundImage = `url('${s.cover}')`; titleEl.textContent = s.title; artistEl.textContent = s.artist; if (s.bg) { musicUI.style.background = s.bg; } }
+    function togglePlay(){ if(globalAudio.paused){ globalAudio.play(); btnToggle.className = 'fa-solid fa-pause ctrl-btn play-pause'; } else { globalAudio.pause(); btnToggle.className = 'fa-solid fa-play ctrl-btn play-pause'; } }
+    function nextSong(){ const n = (currentSongIndex + 1) % playlist.length; loadSong(n); globalAudio.play(); btnToggle.className = 'fa-solid fa-pause ctrl-btn play-pause'; }
+    function prevSong(){ const p = (currentSongIndex - 1 + playlist.length) % playlist.length; loadSong(p); globalAudio.play(); btnToggle.className = 'fa-solid fa-pause ctrl-btn play-pause'; }
+    btnPrev.addEventListener('click', prevSong);
+    btnNext.addEventListener('click', nextSong);
+    btnToggle.addEventListener('click', togglePlay);
+    globalAudio.addEventListener('timeupdate', () => { if(globalAudio.duration){ const pct = (globalAudio.currentTime/globalAudio.duration)*100; progressFill.style.width = pct + '%'; } });
+    window.addEventListener('load', () => { loadSong(0); globalAudio.play().catch(() => { document.body.addEventListener('click', () => { globalAudio.play(); }, { once: true }); }); });
+    globalAudio.addEventListener('ended', nextSong);
+
+    const messagesTitleEl = document.getElementById('messages-title');
+    const messagesListView = document.getElementById('messages-list-view');
+    const messagesDetailView = document.getElementById('messages-detail-view');
+    const messagesThread = document.getElementById('messages-thread');
+    let MESSAGES_DATA = {};
+    function lastPreview(arr){ for(let i=arr.length-1;i>=0;i--){ const m=arr[i]; if(m.sender){ let c=m.content||''; if(c.includes('Image Placeholder')) c='[Image]'; return c; } } return ''; }
+    function renderContacts(){ const names=Object.keys(MESSAGES_DATA); messagesListView.innerHTML = names.map(n=>{ const p=lastPreview(MESSAGES_DATA[n]); return `<div class="contact-item" data-name="${n}"><div class="contact-avatar">${n.charAt(0)}</div><div class="contact-meta"><div class="contact-name">${n}</div><div class="contact-preview">${p}</div></div></div>`; }).join(''); messagesListView.querySelectorAll('.contact-item').forEach(el=> el.addEventListener('click', ()=> openConversation(el.dataset.name))); }
+    function openConversation(name){ messagesView.classList.add('show-detail'); if(messagesTitleEl){ messagesTitleEl.textContent = name; } messagesThread.innerHTML=''; const arr = MESSAGES_DATA[name] || []; arr.forEach(item=>{ if(item.type==='date'){ const d=document.createElement('div'); d.className='date-sep'; d.textContent=item.content; messagesThread.appendChild(d); } else { if((item.content||'').includes('Image Placeholder: Monkey')){ const b=document.createElement('div'); b.className='bubble other'; const img=document.createElement('img'); img.src='images/littleMonkey.jpg'; b.appendChild(img); messagesThread.appendChild(b); } else { const b=document.createElement('div'); b.className='bubble ' + (item.sender==='me' ? 'me' : 'other'); b.textContent=item.content; messagesThread.appendChild(b); } } }); messagesDetailView.scrollTop = messagesDetailView.scrollHeight; }
+    function backToList(){ messagesView.classList.remove('show-detail'); if(messagesTitleEl){ messagesTitleEl.textContent='Messages'; } }
+    const DEFAULT_MESSAGES = {
+      "Baji": [
+        { "type": "date", "content": "15 Apr 2008" },
+        { "sender": "other", "content": "Ali, salam." },
+        { "sender": "other", "content": "Khana khaya?" },
+        { "sender": "other", "content": "Don't eat little. You too thin." },
+        { "sender": "me", "content": "Yes Baji. Ate Chicken Curry. Good." },
+        { "sender": "other", "content": "Ammi made your fav Biryani today." },
+        { "sender": "other", "content": "She look at door. Think you come back." },
+        { "type": "date", "content": "20 Apr 2008" },
+        { "sender": "other", "content": "Bhai" },
+        { "sender": "other", "content": "Ammi faint today." },
+        { "sender": "other", "content": "Doc say surgery." },
+        { "sender": "me", "content": "Money enough?" },
+        { "sender": "me", "content": "I ask Boss Lau advance." },
+        { "sender": "other", "content": "We borrow money." },
+        { "sender": "other", "content": "You just come back. Ammi want see you." },
+        { "sender": "other", "content": "Passport ready?" },
+        { "type": "date", "content": "10 May 2008" },
+        { "sender": "me", "content": "Lau say visa soon." },
+        { "sender": "me", "content": "He busy. Ask me work more." },
+        { "sender": "other", "content": "He good man?" },
+        { "sender": "me", "content": "Ji. He give work. Give room." },
+        { "sender": "me", "content": "Don't worry." },
+        { "type": "date", "content": "12 May 2008" },
+        { "sender": "me", "content": "Baji." },
+        { "sender": "me", "content": "Tomorrow work done. I get passport." },
+        { "sender": "other", "content": "Alhamdulillah!" },
+        { "sender": "other", "content": "I cook good food for you." },
+        { "sender": "other", "content": "Be safe Ali." }
+      ],
+      "Antoine": [
+        { "type": "date", "content": "05 Feb 2008" },
+        { "sender": "other", "content": "Hey!" },
+        { "sender": "other", "content": "I'm in Vietnam! 🇻🇳" },
+        { "sender": "other", "content": "The coffee here is CRAZY strong. ☕️" },
+        { "sender": "other", "content": "Miss your chai tea though." },
+        { "sender": "me", "content": "Haha. Enjoy friend." },
+        { "type": "date", "content": "20 Mar 2008" },
+        { "sender": "other", "content": "Thailand now. 🏖️" },
+        { "sender": "other", "content": "Look! (Image Placeholder: Monkey)" },
+        { "sender": "other", "content": "This monkey stole my sunglasses!" },
+        { "sender": "other", "content": "Reminds me of Rajeev trying to steal customers lol." },
+        { "sender": "me", "content": "LOL." },
+        { "sender": "me", "content": "Rajeev fight with Gurung today. Again." },
+        { "sender": "other", "content": "Classic. 😂" },
+        { "type": "date", "content": "15 Apr 2008" },
+        { "sender": "me", "content": "Antoine..." },
+        { "sender": "me", "content": "I miss home." },
+        { "sender": "other", "content": "I know buddy." },
+        { "sender": "other", "content": "Hey, remember the \"Secret Box\" on the roof?" },
+        { "sender": "other", "content": "I turned it on remotely." },
+        { "sender": "other", "content": "Network: Free_Bird." },
+        { "sender": "other", "content": "Password is the typing lesson I taught you." },
+        { "sender": "other", "content": "Call your mom. On me. 😉" },
+        { "type": "date", "content": "17 May 2008, 18:12 PM" },
+        { "sender": "me", "content": "Antoine." },
+        { "sender": "me", "content": "Going airport." },
+        { "sender": "me", "content": "Going home." },
+        { "sender": "other", "content": "!!!" },
+        { "sender": "other", "content": "Safe travels brother." },
+        { "sender": "other", "content": "See you in the future. 🚀" }
+      ],
+      "Sameer": [
+        { "type": "date", "content": "08 May 2008" },
+        { "sender": "other", "content": "Oye Ali." },
+        { "sender": "other", "content": "U have fever med?" },
+        { "sender": "other", "content": "Indo girl cough all night." },
+        { "sender": "other", "content": "So loud. Can't sleep." },
+        { "sender": "me", "content": "I have." },
+        { "sender": "me", "content": "I give her quietly later." },
+        { "type": "date", "content": "11 May 2008" },
+        { "sender": "other", "content": "Hey." },
+        { "sender": "other", "content": "Block C lift broken again?" },
+        { "sender": "other", "content": "I have to carry 50 box phone up!" },
+        { "sender": "me", "content": "Not broken. Just slow." },
+        { "sender": "me", "content": "Many people queue." },
+        { "sender": "other", "content": "Uff..." },
+        { "sender": "other", "content": "When this life end." }
+      ]
+    };
+    fetch('examples/Message/message.json').then(r=>r.text()).then(t=>{ let data={}; try{ data = JSON.parse(t||'{}'); }catch(e){} if(!data || Object.keys(data).length===0){ data = DEFAULT_MESSAGES; } MESSAGES_DATA = data; renderContacts(); });
+
+    if (window.iOS && iOS.checkbox) { iOS.checkbox($('input[type="checkbox"]')); }
+</script>
+
+</body>
+</html>

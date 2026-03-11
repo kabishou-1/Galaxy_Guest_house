@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Guest House - Admin Panel</title>
+    <link rel="stylesheet" href="style98.css">
+    
+    <style>
+        /* =========================================
+           1. 字体与排版 (Pixel-Perfect)
+           ========================================= */
+        body {
+            font-family: "Tahoma", "SimSun", "Arial", sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            background-color: #008080;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAABZJREFUeNpi2r9//38gYGAEESAAEGAAasgJOgzOKCoAAAAASUVORK5CYII=');
+            background-repeat: repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .cctv-screen, .sunken-panel code, .data-table, pre, .log-text, input, textarea {
+            font-family: "Courier New", "SimSun", monospace;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        /* =========================================
+           2. 色彩与链接 (Web 1.0 Palette)
+           ========================================= */
+        a { color: #0000FF; text-decoration: underline; }
+        a:visited { color: #800080; }
+        a:hover { color: #FF0000; cursor: help; }
+        ::selection { background: #000080; color: #FFFFFF; }
+        ::-moz-selection { background: #000080; color: #FFFFFF; }
+        table > tbody > tr.highlighted,
+        table > tbody > tr:hover {
+            background-color: #000080 !important;
+            color: #ffffff !important;
+        }
+        .alert-box, .status-expired {
+            color: #808080;
+            font-weight: bold;
+            padding: 0 2px;
+        }
+        /* =========================================
+           6. 布局细节：高密度 (Density)
+           ========================================= */
+        .main-window {
+            width: 980px;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+        }
+        .admin-grid {
+            display: flex;
+            gap: 6px;
+            padding: 6px;
+            height: 600px;
+        }
+        .content-area {
+            flex-grow: 1;
+            overflow: auto;
+            background: #fff;
+            padding: 8px;
+            border: 2px solid #808080;
+            border-style: inset;
+        }
+        table.data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 2px;
+            table-layout: fixed;
+        }
+        table.data-table th, table.data-table td {
+            white-space: normal !important;
+            word-wrap: break-word;
+            vertical-align: top;
+            padding: 2px 4px;
+            border: 1px solid #808080;
+        }
+        table.data-table th {
+            background: #c0c0c0;
+            border: 2px outset #ffffff;
+            font-weight: bold;
+        }
+        /* =========================================
+           其他组件样式
+           ========================================= */
+        .header-section {
+            margin: 2px;
+            border: 2px groove #dfdfdf;
+        }
+        .header-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(100%) contrast(1.2) brightness(0.9);
+            image-rendering: pixelated;
+        }
+        .sidebar { width: 180px; display: flex; flex-direction: column; gap: 4px; }
+        .sidebar-btn { width: 100%; text-align: left; margin-bottom: 2px; }
+        .sidebar-btn.active {
+            font-weight: bold;
+            background: repeating-linear-gradient(45deg, #dfdfdf, #dfdfdf 2px, #c0c0c0 2px, #c0c0c0 4px);
+        }
+        .panel, .inventory-view, .search-results, .guestbook-card { display: none; }
+        .panel.active, .inventory-view.active, .search-results.active, .guestbook-card.active { display: block; }
+        .search-results {
+            margin-bottom: 10px;
+            border: 2px dashed #000;
+            padding: 5px;
+            background: #ffffe0;
+        }
+        .guestbook-card {
+            margin-top: 10px;
+            border: 2px solid #000080;
+            padding: 10px;
+            background: #c0c0c0;
+            box-shadow: 4px 4px 0px #000;
+        }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+        .blinking-cursor::after {
+            content: "_";
+            animation: blink 1s step-end infinite;
+            font-weight: bold;
+            color: #0f0;
+        }
+        .cctv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+        .cctv-screen {
+            background: #000;
+            background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 2px 100%;
+            height: 120px;
+            color: #0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px inset #808080;
+            text-shadow: 0 0 2px #0f0;
+        }
+        .cctv-cam-id { position: absolute; top: 2px; left: 2px; background: #000; color: #fff; padding: 0 2px; font-size: 10px;}
+        .status-bar { margin-top: 4px; }
+        .image-viewer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+        .image-viewer.active { display: flex; }
+        .image-container { background: white; padding: 20px; max-width: 90%; max-height: 90%; position: relative; }
+        .close-viewer { position: absolute; top: 10px; right: 10px; background: rgb(121, 121, 121); color: white; border: none; padding: 5px 10px; cursor: pointer; }
+        .document-image { max-width: 100%; max-height: 80vh; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+    <div class="window main-window">
+        <div class="title-bar">
+            <div class="title-bar-text">Document 1 - Mikurusof Guord</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize"></button>
+                <button aria-label="Maximize"></button>
+                <button aria-label="Close"></button>
+            </div>
+        </div>
+
+        <div class="window-body">
+            
+            <div class="header-section sunken-panel" style="position: relative; margin-bottom: 8px;">
+                <img src="https://placehold.co/960x180/2a2a2a/ffffff?text=GALAXY+GUEST+HOUSE+-+ADMIN+CONSOLE&font=roboto" alt="Banner" class="header-img">
+                <div style="position:absolute; top:5px; right:5px;">
+                    <button onclick="alert('System: Logging out...'); window.location.href='复古风格银河宾馆.html'">LOGOUT</button>
+                </div>
+            </div>
+
+            <fieldset style="margin-bottom: 10px;">
+                <legend>Quick Links</legend>
+                <div class="field-row" style="width: 100%; gap: 6px;">
+                    <button onclick="window.location.href='/宾馆主页/瀑布流广告页/masonryAds.html'">瀑布流广告页</button>
+                    <button onclick="window.location.href='/Ali的手机/图片素材/iOS.css-master/ali_diary_iPhone.html'">Ali的手机日记</button>
+                    <button onclick="window.location.href='/Antoine 的博客页/antoine.html'">Antoine 的博客页</button>
+                </div>
+            </fieldset>
+
+            <fieldset style="margin-bottom: 10px;">
+                <legend>Database Search</legend>
+                <div class="field-row" style="width: 100%;">
+                    <label for="search_input">Find:</label>
+                    <input id="search_input" type="text" class="search-input" style="flex-grow: 1; font-family: 'Courier New';" placeholder="ENTER_QUERY_KEYWORD_">
+                    <button class="search-btn">Search Now</button>
+                </div>
+            </fieldset>
+
+            <div class="admin-grid">
+                
+                <aside class="sidebar">
+                    <button class="sidebar-btn active" onclick="switchPanel('staff', this)">
+                        员工管理 <br>STAFF
+                    </button>
+                    <button class="sidebar-btn" onclick="switchPanel('inventory', this)">
+                        库存管理 <br>INVENTORY
+                    </button>
+                    <button class="sidebar-btn" onclick="switchPanel('cctv', this)">
+                        监控系统 <br>CCTV
+                    </button>
+                    <button class="sidebar-btn" onclick="switchPanel('finance', this)">
+                        财务设施 <br>FINANCE
+                    </button>
+                </aside>
+
+                <main class="content-area sunken-panel">
+                    
+                    <div class="search-results" id="searchResults">
+                        <h4 style="margin:0; border-bottom: 1px solid #808080;">搜索结果 (Search Results):</h4>
+                        <div id="resultsContainer"></div>
+                        
+                        <div class="guestbook-card" id="antoineGuestbook">
+                            <h4 style="background: #000080; color: white; margin: 0; padding: 2px;">Deleted Guestbook Entry</h4>
+                            <div style="border-bottom: 1px dotted #000; padding: 5px 0; margin-bottom: 5px;">
+                                Status: [DELETED by Admin] | Date: 2008-02-01 | User: Antoine_OnTheRoad
+                            </div>
+                            <div class="guestbook-content">
+                                <p><strong>Subject: So long, and thanks for the curry! (再见，谢谢你们的咖喱！)</strong></p>
+                                <p>[English Original]<br>
+                                "Finally checking out today. Next stop: Vietnam! You can follow my future travel logs here: 👉 <a href="oldblog.html" target="_blank">www.antoine-travels.blogspot.com/chungking-stories</a><br>🌏 Mr. Lau, the website is finished. I know you won't pay the balance, but hey, consider it a gift. Karma will sort it out. ;)<br>
+                                All in all, it's been a fantastic experience here. See you in the Jianghu! Peace. ✌️"</p>
+                                <hr>
+                                <p>[简体中文翻译]<br>
+                                "今天要退房了。下一站：越南！可以在这看到我以后的旅行日志：👉 <a href="oldblog.html" target="_blank">博客链接</a><br>🌏 刘老板，网站做完了。我知道你不会付尾款了，但嘿，就当是我送的礼物吧。因果循环，好自为之。 ;)<br>
+                                总而在这里的经历是很奇妙的。江湖再见！Peace. ✌️"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="panel-staff" class="panel active">
+                        <h3>>> STAFF DATABASE (员工名册)</h3>
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th width="50">ID</th>
+                                <th width="80">姓名</th>
+                                <th width="80">出入职</th>
+                                <th width="80">职位</th>
+                                <th width="80">状态</th>
+                                <th width="80">薪资</th>
+                            <th>老板的内部评估 (Manager's Evaluation)</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>7782</td>
+                                    <td>Ali<br>(巴基斯坦)</td>
+                                    <td>In: 07-11-12<br>Out: -</td>
+                                    <td>杂工</td>
+                                    <td><span class="status-expired">EXPIRED</span></td>
+                                    <td>$3,500</td>
+                                    <td>
+                                        干活勤快，不用操心。就是最近老想回国，有点烦。<br>
+                                        欠我的 $10,000 律师费/签证担保金 还没还清。目前每月从工资里扣 $2,000 还债。都记在工资单里了 May_Payroll.xlsx
+                                    </td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td>7780</td>
+                                    <td>Maria<br>(菲律宾)</td>
+                                    <td>In: 07-09-11<br>Out: 08-02-14</td>
+                                    <td>清洁</td>
+                                    <td><span class="status-terminated">TERMINATED</span></td>
+                                    <td>$2,000</td>
+                                    <td>
+                                        手脚不干净。盘点时发现少了 SIM 卡库存，虽然没抓现行，但宁可杀错不可放过。<br>
+                                        已辞退。已通知大厦保安处将其列入黑名单。
+                                    </td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td>7785</td>
+                                    <td>Rajeev<br>(印度)</td>
+                                    <td>In: 04-06-17<br>Out: -</td>
+                                    <td>销售</td>
+                                    <td><span class="status-active">VALID</span></td>
+                                    <td>10% 提成</td>
+                                    <td>
+                                        老油条。在大厦混了4年，那张嘴很会哄游客，能带来现金流。<br>
+                                        这人太精明，严禁他进入 109 库房，防止他知道进货底价或者偷拿货。只准他在前台和大门口活动。
+                                    </td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td>7788</td>
+                                    <td>Antoinette<br>(法国)</td>
+                                    <td>In: 07-12-23<br>Out: 08-02-01</td>
+                                    <td>网管</td>
+                                    <td><span class="status-unknown">Tourist</span></td>
+                                    <td>$2,000</td>
+                                    <td>
+                                        典型的穷游背包客，做了一个网站以工换宿。<br>
+                                        已离职。虽然帮我做了一个网站，但这鬼妹走的时候没留后台文档，现在的年轻人真不靠谱。
+                                    </td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td>7790</td>
+                                    <td>Gurung<br>(尼泊尔)</td>
+                                    <td>In: 06-03-08<br>Out: -</td>
+                                    <td>保安</td>
+                                    <td><span class="status-active">VALID</span></td>
+                                    <td>$8,000</td>
+                                    <td>
+                                        前廓尔喀雇佣兵，虽然贵，但物有所值。只有他能镇得住 E 座那些闹事的酒鬼。<br>
+                                        他是唯一能接触 109 房外围安保的人。对我绝对忠诚（只要钱给够）。
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>7792</td>
+                                    <td>Siti<br>(印尼)</td>
+                                    <td>In: 08-03-15<br>Out: -</td>
+                                    <td>杂工</td>
+                                    <td><span class="status-unknown">UNKNOWN</span></td>
+                                    <td>$2,500</td>
+                                    <td>
+                                        朋友介绍来的，没身份。人老实，干活细致，工资便宜。<br>
+                                        安排她住在 15 楼布草间。 遇到警察查房就锁好门别出声。
+                                    </td>
+                                    
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="field-row" style="margin-top:15px">
+                            <button>+ Add New Staff</button> 
+                            <button>Print List</button>
+                        </div>
+                    </div>
+
+                    <div id="panel-inventory" class="panel">
+                        <h3>>> INVENTORY CONTROL (库存系统)</h3>
+                        <div class="field-row" style="margin-bottom: 15px;">
+                            <button class="view-btn active" onclick="switchInventoryView('high-value', event)">高价值货品 (High Value)</button>
+                            <button class="view-btn" onclick="switchInventoryView('supplies', event)">日常物资 (Supplies)</button>
+                        </div>
+
+                        <div id="view-high-value" class="inventory-view active">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Item</th>
+                                        <th>Qty</th>
+                                        <th>Cost</th>
+                                        <th>Flow</th>
+                                        <th>Status</th>
+                                        <th>Log</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>04-19</td>
+                                        <td>iPhone 2G</td>
+                                        <td>20</td>
+                                        <td>$3,800</td>
+                                        <td>In: USA<br>Out: Moscow</td>
+                                        <td class="status-active">锁库</td>
+                                        <td>美版有锁。等紧华强北的卡贴。这批系坚野，未拆封。入大夹万，财不露白。</td>
+                                    </tr>
+                                    <tr>
+                                        <td>04-25</td>
+                                        <td>Samsung Anycall</td>
+                                        <td>300</td>
+                                        <td>$30</td>
+                                        <td>In: Local<br>Out: Karachi</td>
+                                        <td class="status-active">已打包</td>
+                                        <td>大花脸。音频IC有暗病，出门口唔包。断尾交易。</td>
+                                    </tr>
+                                    <tr>
+                                        <td>05-05</td>
+                                        <td>Nokia N95</td>
+                                        <td>500</td>
+                                        <td>$450</td>
+                                        <td>In: 深圳<br>Out: Kola</td>
+                                        <td class="status-active">待出库</td>
+                                        <td>统货。面层铺14天机，底层全塞飞线板。跟那个黑鬼报$2,500 (原壳原码)。封箱胶带打死，不设验货。</td>
+                                    </tr>
+                                    <tr>
+                                        <td>05-08</td>
+                                        <td>Motorola V3</td>
+                                        <td>2000</td>
+                                        <td>$50</td>
+                                        <td>In: Japan<br>Out: Calcutta</td>
+                                        <td class="status-active">翻新中</td>
+                                        <td>按斤收。全换高仿A壳。叫 Ali 今晚通宵做三码合一。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="field-row" style="margin-top: 10px;">
+                                <button>上传表格 (Upload Table)</button>
+                            </div>
+                        </div>
+
+                        <div id="view-supplies" class="inventory-view">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Item</th>
+                                        <th>Qty</th>
+                                        <th>Supplier</th>
+                                        <th>Status</th>
+                                        <th>Log</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2008-04-15</td>
+                                        <td>Bed Sheets (纯棉床单)</td>
+                                        <td>50套</td>
+                                        <td>广州海珠大发布业</td>
+                                        <td class="status-active">入库</td>
+                                        <td>广交会尾单。质量不错。优先给 Deluxe Suite(豪华房) 用。住 $80 床位的继续用旧的。</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2008-05-01</td>
+                                        <td>Toilet Paper</td>
+                                        <td>10箱</td>
+                                        <td>佛山南海卫生纸厂</td>
+                                        <td class="status-active">在用</td>
+                                        <td>每房限放一卷！多要的收 $5 块。严防背包客偷纸。</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2008-05-05</td>
+                                        <td>Air Conditioner</td>
+                                        <td>2台</td>
+                                        <td>香江冷气工程公司</td>
+                                        <td class="status-active">已安装</td>
+                                        <td>最近里面机器跑得太热了，加两台空调降温。费用记在“设备维护”里，别记在房务成本。</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2008-05-10</td>
+                                        <td>Air Freshener</td>
+                                        <td>20罐</td>
+                                        <td>广州美光气雾剂厂</td>
+                                        <td class="status-active">急用</td>
+                                        <td>薰衣草味。重点喷在仓库门口。最近那边的“化学味”太重，客人一直问。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="field-row" style="margin-top: 10px;">
+                                <button>上传表格 (Upload Table)</button>
+                            </div>
+                        </div>
+                        <p style="font-size: 10px; color: gray; margin-top: 10px;">Last updated: 2008-05-12 14:00 by Admin</p>
+                    </div>
+
+                    <div id="panel-cctv" class="panel">
+                        <h3>>> SECURITY MASTER ACCESS</h3>
+                        <div class="cctv-grid">
+                            <div class="cctv-screen">
+                                <div class="cctv-cam-id">CAM 01 - LOBBY</div>
+                                <div>ERROR: PLUGIN MISSING<br>[Code: 0x884]</div>
+                            </div>
+                            <div class="cctv-screen">
+                                <div class="cctv-cam-id">CAM 02 - CORRIDOR</div>
+                                <div>ERROR: SIGNAL LOST</div>
+                            </div>
+                            <div class="cctv-screen">
+                                <div class="cctv-cam-id">CAM 03 - REAR EXIT</div>
+                                <div>NO FEED</div>
+                            </div>
+                            <div class="cctv-screen">
+                                <div class="cctv-cam-id">CAM 04 - OFFICE</div>
+                                <div style="color:red; border:1px solid red; padding:2px;">ACCESS DENIED</div>
+                            </div>
+                        </div>
+                        <div class="sunken-panel" style="background:#000; color:#0f0; padding:5px; font-family:'Courier New', monospace; margin-top:10px; height: 60px; overflow-y: scroll; border: 2px inset #dfdfdf;">
+                            > Connecting to DVR... <span style="color:red">Failed.</span><br>
+                            > Log saved to: /logs/cctv_20080513.log<br>
+                            > Connection timeout.<br>
+                            > Retrying...<span class="blinking-cursor"></span>
+                        </div>
+                    </div>
+
+                    <div id="panel-finance" class="panel">
+                        <h3>>> FINANCE & FACILITIES</h3>
+                        <div style="display:flex; gap:10px; align-items: flex-start;">
+                            <div class="sunken-panel" style="flex:1; padding: 5px;">
+                                <img src="images/电量图.jpg" alt="Chart" style="width:100%; filter:grayscale(100%); display:block; min-height: 150px; background: #eee;">
+                                <p style="text-align:center; margin: 5px 0 0;">Figure 1: Monthly Power Consumption (kW/h)</p>
+                            </div>
+                            <fieldset style="width: 150px;">
+                                <legend>Quick Links</legend>
+                                <button style="width:100%; margin-bottom: 5px;">Export CSV</button>
+                                <button style="width:100%;">Print Report</button>
+                            </fieldset>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <p class="status-bar-field">© 2008 Galaxy Guest House</p>
+            <p class="status-bar-field">System Status: OK</p>
+            <p class="status-bar-field" style="width: 20px; text-align: center;">A</p>
+        </div>
+    </div>
+
+    <script>
+        function switchPanel(id, btn){
+            // 隐藏搜索结果和留言卡片
+            document.getElementById('searchResults').classList.remove('active');
+            document.getElementById('antoineGuestbook').classList.remove('active');
+            
+            document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+            document.querySelectorAll('.sidebar-btn').forEach(b=>b.classList.remove('active'));
+            const target=document.getElementById('panel-'+id);
+            if(target){target.classList.add('active');} 
+            if(btn){btn.classList.add('active');}
+        }
+
+        function switchInventoryView(viewType, event) {
+            // 隐藏搜索结果和留言卡片
+            document.getElementById('searchResults').classList.remove('active');
+            document.getElementById('antoineGuestbook').classList.remove('active');
+            
+            document.querySelectorAll('.inventory-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('view-' + viewType).classList.add('active');
+            if(event) event.currentTarget.classList.add('active');
+        }
+
+        // 新增搜索功能
+        document.querySelector('.search-btn').addEventListener('click', performSearch);
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        function performSearch() {
+            const searchInput = document.querySelector('.search-input');
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsPanel = document.getElementById('searchResults');
+            const guestbookCard = document.getElementById('antoineGuestbook');
+            resultsContainer.innerHTML = '';
+            guestbookCard.classList.remove('active');
+            if (searchTerm === '') {
+                resultsPanel.classList.remove('active');
+                return;
+            }
+            const results = [];
+            const kolaN95Keywords = ['kola', 'n95', 'nokia'];
+            const isKolaN95Search = kolaN95Keywords.some(keyword => searchTerm.includes(keyword));
+            const salaryKeywords = ['payroll', 'salary', 'funds'];
+            const isSalarySearch = salaryKeywords.some(keyword => searchTerm.includes(keyword));
+            const isAliSearch = searchTerm.includes('ali');
+            const isAntoineSearch = searchTerm.includes('antoine');
+            const isPassportSearch = searchTerm.includes('护照');
+            if (isKolaN95Search) {
+                results.push({ text: '备忘录: 5-10 15:11', action: 'showN95Memo10th()' });
+                results.push({ text: '备忘录: 05-12 00:12', action: 'showMemo()' });
+            }
+            if (isSalarySearch) {
+                results.push({ text: 'May_Payroll_Master.xlsx', action: 'window.location.href="May_Payroll_Master.xlsx"', isLink: true });
+            }
+            if (isAntoineSearch) {
+                results.push({ text: 'Deleted Guestbook', action: 'showGuestbook()' });
+            }
+            if (isAliSearch || isPassportSearch) {
+                results.push({ text: 'ali的借据.jpg', action: "showImage('images/ali的借据.jpg')" });
+                results.push({ text: '备忘录: 05-12 17:11', action: 'showAliPassportMemo()' });
+            }
+            if (results.length > 0) {
+                resultsPanel.classList.add('active');
+                results.forEach(item => {
+                    if (item.isLink) {
+                        resultsContainer.innerHTML += `
+                            <div class="result-item">
+                                找到匹配结果: <a href="May_Payroll_Master.xlsx" class="result-link" download>${item.text}</a>
+                            </div>
+                        `;
+                    } else {
+                        resultsContainer.innerHTML += `
+                            <div class="result-item">
+                                找到匹配结果: <span class="result-link" style="color:blue; text-decoration:underline; cursor:pointer;" onclick="${item.action}">${item.text}</span>
+                            </div>
+                        `;
+                    }
+                });
+            } else {
+                resultsContainer.innerHTML = '<div class="result-item">没有找到匹配结果 (No matching results)</div>';
+                resultsPanel.classList.add('active');
+            }
+        }
+
+        // 显示访客留言卡片
+        function showGuestbook() {
+            document.getElementById('antoineGuestbook').classList.add('active');
+        }
+        function showMemo() {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const memoCard = document.createElement('div');
+            memoCard.className = 'guestbook-card active';
+            memoCard.innerHTML = `
+                <h4 style="background: #000080; color: white; margin: 0; padding: 2px;">备忘录</h4>
+                <div style="border-bottom: 1px dotted #000; padding: 5px 0; margin-bottom: 5px;">
+                    日期: 05-12 00:12
+                </div>
+                <div class="guestbook-content">
+                    <p>Kola 硬係咬定 N95 係流嘢，要上嚟倾数。B 计划：如果倾唔掂要开片，就即刻撤返 E 座。Ali 早喺天台等紧。万一出咗大件事，就一口咬定係 Ali 换咗货。呢个黑工死无对证，冇得翻身。</p>
+                </div>
+            `;
+            resultsContainer.innerHTML = '';
+            resultsContainer.appendChild(memoCard);
+        }
+        function showN95Memo10th() {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const memoCard = document.createElement('div');
+            memoCard.className = 'guestbook-card active';
+            memoCard.innerHTML = `
+                <h4 style="background: #000080; color: white; margin: 0; padding: 2px;">备忘录</h4>
+                <div style="border-bottom: 1px dotted #000; padding: 5px 0; margin-bottom: 5px;">
+                    日期: 5-10 15:11
+                </div>
+                <div class="guestbook-content">
+                    <p>𠮶個死黑鬼 頭先打電話上嚟鬧交，話要帶人上嚟「掃場」。佢識穿咗𠮶批 N95 係積木機。</p>
+                </div>
+            `;
+            resultsContainer.innerHTML = '';
+            resultsContainer.appendChild(memoCard);
+        }
+        function showImage(imagePath) {
+            const viewer = document.getElementById('imageViewer');
+            const imageElement = document.getElementById('documentImage');
+            imageElement.src = imagePath;
+            viewer.classList.add('active');
+        }
+        function closeImageViewer() {
+            const viewer = document.getElementById('imageViewer');
+            viewer.classList.remove('active');
+        }
+        function showAliPassportMemo() {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const memoCard = document.createElement('div');
+            memoCard.className = 'guestbook-card active';
+            memoCard.innerHTML = `
+                <h4 style="background: #000080; color: white; margin: 0; padding: 2px;">备忘录</h4>
+                <div style="border-bottom: 1px dotted #000; padding: 5px 0; margin-bottom: 5px;">
+                    日期: 05-12 17:11
+                </div>
+                <div class="guestbook-content">
+                    <p>Ali 又来哭着要护照。烦死。 骗他送去入境处排期了。 真本在保险柜最里层，压在蓝罐曲奇铁盒下面。</p>
+                </div>
+            `;
+            resultsContainer.innerHTML = '';
+            resultsContainer.appendChild(memoCard);
+        }
+    </script>
+    <div class="image-viewer" id="imageViewer">
+        <div class="image-container">
+            <button class="close-viewer" onclick="closeImageViewer()">关闭</button>
+            <img src="" alt="文档图片" class="document-image" id="documentImage">
+        </div>
+    </div>
+</body>
+</html>

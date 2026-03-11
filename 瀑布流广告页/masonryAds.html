@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surrounding </title>
+    <style>
+        /* --- 1. 基础结构设置 (无视觉干扰) --- */
+        body {
+            font-family: sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- 2. 瀑布流核心布局 --- */
+        .main-container {
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .masonry-grid { column-count: 3; }
+        }
+
+        
+
+        /* --- 3. 卡片容器 --- */
+        .ad-card {
+            background: #c0c0c0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px;
+            break-inside: avoid; 
+            margin-bottom: 0.5rem; 
+            display: block; 
+            text-decoration: none;
+            color: inherit;
+            box-sizing: border-box;
+            box-shadow: 4px 4px 0 #000;
+        }
+        /* --- 纯GIF横幅广告 (无边框风格) --- */
+        .banner-ad-item {
+         width: 100%;
+        height: auto;
+        display: block;
+        margin-bottom: 0.5rem; /* 保持和其他卡片一样的间距 */
+        break-inside: avoid;   /* 防止被切断 */
+        }
+
+        
+
+        /* --- 4. 图片自适应核心 (关键修改) --- */
+        .ad-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 8px;
+            background-color: #fff;
+            box-shadow: inset 0 0 0 2px #ffffff;
+        }
+
+        /* 文字排版 */
+        h3 { margin: 0 0 4px 0; font-size: 1rem; font-weight: bold; }
+        .ad-card h3 { margin: 0 0 8px 0; color: #333; position: static; }
+        p { margin: 0 0 8px 0; font-size: 0.85rem; color: #666; line-height: 1.4; }
+        small { font-size: 0.75rem; color: #999; display: block; }
+        .btn { 
+            background: #333; color: #fff; border: none; 
+            padding: 5px 10px; width: 100%; cursor: pointer; 
+            font-size: 0.8rem; margin-top: 5px;
+        }
+        
+        header, footer { text-align: center; padding: 20px 0; }
+
+        .bg-gif { position: fixed; z-index: -1; pointer-events: none; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <h1>周邊服務</h1>
+            <p>Surrounding</p>
+        </header>
+
+        <div class="masonry-grid" id="grid-container">
+        
+
+        <div class="ad-card">
+            <img src="./海报图片/cdStorePoster.jpeg" alt="CD店海報" loading="lazy">
+            <h3>Josephine’s Records</h3>
+            <p>
+                <a href="https://mylittleairport.app/zh-hk/albums" target="_blank" rel="noopener">my little airport新碟</a>，經典補貨!
+            </p>
+        </div>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/suitsSuitAd.jpg" alt="西裝廣告" loading="lazy">
+            <h3>Raja Fashions</h3>
+            <p>24小時取西裝，意大利面料，遊客優惠！(24hr suit pickup, Italian fabrics, tourist discount!)</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/danishBlueCookies.png" alt="丹麥藍罐曲奇" loading="lazy">
+            <h3>丹麥藍罐曲奇</h3>
+            <p>香港伴手禮首選！68港元，鐵盒萬用，超市地下有售～</p>
+        </a>
+
+        <div class="ad-card">
+            <img src="./海报图片/currencyExchangeShop.jpg" alt="兌幣店" loading="lazy">
+            <h3>PACIFIC EXCHANGE</h3>
+            <p>多幣兌換即時匯款，中美非速達安全，Tel:28881234！點擊即可查看
+                <a href="./Exchange Record.xlsx" download target="_blank" rel="noopener">今日匯率列表</a>。
+            </p>
+        </div>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/mobilePhoneAd.png" alt="手機廣告" loading="lazy">
+            <h3>環球電訊</h3>
+            <p>高價收機批發！High-price phone buy! 14天機九成九新，非洲大單森哥包運！</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/toyAd.jpg" alt="玩具廣告" loading="lazy">
+            <h3>黏液相機+鬼馬對講機</h3>
+            <p>捉實瘋狂！</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/cdShopPoster.jpg" alt="碟店海報" loading="lazy">
+            <h3>藍光/DVD</h3>
+            <p>經典修復，獨立佳作！</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/tearsOfTheLion.jpg" alt="雄獅之淚" loading="lazy">
+            <h3>Lion’s Tear</h3>
+            <p>Strongest whisky, $30/glass, 心累就來喝！</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/hongKongMagazineCover.jpg" alt="香港雜誌封面" loading="lazy">
+            <h3>姊妹雜誌第469期</h3>
+            <p>時尚/影劇/彩妝，內容繽紛！(Sister Magazine #469: Fashion/film/makeup—vibrant content!)</p>
+        </a>
+
+        <div class="ad-card">
+        <img src="./海报图片/propertyPoster.jpg" alt="環球大廈 C 座 17 樓資產移交清點通告" loading="lazy">
+        <h3>環球大廈 C 座 17 樓資產移交清點通告</h3>
+        <p>環球大廈物業管理處 (OPC) 官方發布，
+            <a href="../物业通告网站.html" target="_blank" rel="noopener">
+            點擊查看詳情
+            </a>
+        </p>
+        </div>
+        </a>
+
+        <div class="ad-card">
+            <img src="./海报图片/mcdonaldsAd.jpg" alt="麥當勞廣告圖" loading="lazy">
+            <h3>McDonald’s 麥當勞</h3>
+            <p>漢堡/薯條/新地，<a href="https://www.mcdonalds.com.cn/" target="_blank" rel="noopener">經典美味，隨時享用！</a></p>
+        </div>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/boycrazy.com" alt="boycrazy.com" loading="lazy">
+            <h3>boycrazy.com</h3>
+            <p>一日 10,362 女生追 JT！投選年度 Boy，即上boycrazy.com！</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/hipHuesElectronics.png" alt="hip hues 電子產品" loading="lazy">
+            <h3>hip hues 電子產品</h3>
+            <p>4 大潮流色系！MEMOREX 收音機$49起，VTECH電話同步優惠！</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/barbieElectronicToy.png" alt="Barbie 電子玩具" loading="lazy">
+            <h3>Barbie 電子玩具</h3>
+            <p>Barbie 電子玩具任選即送禮！智能電話、卡拉 OK 機等你帶走！</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/nightMarketPoster.png" alt="夜市海報" loading="lazy">
+            <h3>夜市海報</h3>
+            <p>4.19 NYC 夜市開催！韓式美食 + 食物飾品，門票即上hitcnightmarket.com！</p>
+        </a>
+
+        <a href="#" class="ad-card">
+            <img src="./海报图片/mcdonaldsCollab.png" alt="麥當勞聯名" loading="lazy">
+            <h3>麥當勞聯名</h3>
+            <p>麥當勞 x AngelBlue 聯名！9.19 起全 6 款公仔，$360任你揀！</p>
+        </a>
+
+        </div>
+
+        <footer>
+            <p>&copy;2008 Structural View</p>
+        </footer>
+    </div>
+
+    <script>
+        const files = [
+            './背景GIF图片/2BZTWAU2QQ5QLKYRTLGX4QUVA27RSPHN.gif',
+            './背景GIF图片/2QJAPMOQLDR5HHJHBBP2RG3DHXQHAD6N.gif',
+            './背景GIF图片/2YRQR57VJ2DTR4UZCZAQ4F7MKL574XVE.gif',
+            './背景GIF图片/34YQU4BDUP7BZ6DNXQ3JSPHWG2O7PGUS.gif',
+            './背景GIF图片/3MRN6UTTB6XLD7DYWCOV6K6RTEORBFEK.gif',
+            './背景GIF图片/3SZEH6FYGMWEQAR3MMU47BLLN5VHDTDA.gif',
+            './背景GIF图片/3U6TSPAC7JXCL6TEKFUQIYNTYYWDCGJW.gif',
+            './背景GIF图片/3VB2TR5FGRN2JO32BIYJEQNG6IZ2RUZL.gif',
+            './背景GIF图片/4HPY5C6NDXJOCU7UIXTW6IPHDDILC6TZ.gif',
+            './背景GIF图片/4HQL3TUQCEOSUMS4RX4HTUNDQNQYJV6P.gif',
+            './背景GIF图片/4KLJUVJT23NEVJVQIORA7PQ4T275U2UN.gif',
+            './背景GIF图片/4M2VRDD5GGS5AJ753E45GFZSGG2HMRMG.gif',
+            './背景GIF图片/7GHT3AK6OURYTNOSMAGE2QMRVFVLCT3E.gif',
+            './背景GIF图片/7V3Y2TNGPILSYHFCUMYWYFC77BR76UM6.gif',
+            './背景GIF图片/A5KNAFYA6WMBO4S2KJOZ3J2OLX34OWY5.gif',
+            './背景GIF图片/A6Y4DSNEHF2A3GKDKKBICZNY5UAJK6OA.gif',
+            './背景GIF图片/AMLKZO73VI6ZUFS3STNQMJ5RWDM5MSNI.gif',
+            './背景GIF图片/AORRYCUOMQDWMT5NFJGWVKS4YZOPZUBO.gif',
+            './背景GIF图片/DVBFKGWV3DROKNVWSDWSPDZITTMNXWUU.gif',
+            './背景GIF图片/FCRTBVIXQNNWCJ7QDCN7PM2J7WC4RG6G.gif',
+            './背景GIF图片/FISF42KMCWX76KUYCGG2C4KYTP74MOLD.gif',
+            './背景GIF图片/J3GI377AM4H6URCRWL4VEK3Q4MWADZTS.gif',
+            './背景GIF图片/J6MUHJ2FETAUMSQGXYT5I5F3JKLJ4ONV.gif',
+            './背景GIF图片/KTBGAA2NNEJFAHF4M3LRZW6ZAKG7T4RP.gif',
+            './背景GIF图片/KYPVQVCQDSWTUSAYWIU7YQ52EY4QV3OZ.gif',
+            './背景GIF图片/L2KGAK6WKUUB2HDSJK2XMSDQIRY3Z7KE.gif',
+            './背景GIF图片/LSJGKCFKCP5SN4MEPWPISDM5H7OWBT76.gif',
+            './背景GIF图片/MDI7MXDYLIP5Z4CVPOQYZOLLX22EADJT.gif',
+            './背景GIF图片/MHEORQ6DNURYO2WN6SIPMZW7FG5LO6PC.gif',
+            './背景GIF图片/MYWD3TL5HVMQL62US2MO6F4VEUO4SUY6.gif',
+            './背景GIF图片/PQALXDXONB7BUCD6PKUEXLOIJHLWJXYZ.gif',
+            './背景GIF图片/UD6HDLX2L42ZNA3NRUL4PEZ6D5Q6YS46.gif',
+            './背景GIF图片/VHBBI2J3GINWUF7O4LYP7IBAMZVAKVR2.gif',
+            './背景GIF图片/W76MF3EI2PUILCX5B6EGENS6RPUEB2FC.gif',
+            './背景GIF图片/WYULPKQANAUPM4XDUQ2KFFM2FWSR7UCR.gif',
+            './背景GIF图片/XDWBCQEXGKANQFVD5UGUE7WJBZUJH62R.gif',
+            './背景GIF图片/XZ4LYXWX6FJ65Q2QQE344AX7TKQLQ46I.gif',
+            './背景GIF图片/YK6LDJINSZLJJBOQENY64FXOT2ISWHHL.gif',
+            './背景GIF图片/YR44OK2XSCPWKFBPYVYBHCSZKRZNGG5B.gif',
+            './背景GIF图片/ZRLDC4ANGYKUMALMIJHH5PPSOCILKXEX.gif',
+            './背景GIF图片/ZZJZMHPGSF6Y55X6DTHVT2TIIZFP6IIB.gif'
+        ];
+
+        function placeBackgroundGifs() {
+            document.querySelectorAll('.bg-gif').forEach(el => el.remove());
+
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+            const count = files.length;
+            const cols = Math.ceil(Math.sqrt(count));
+            const rows = Math.ceil(count / cols);
+            const cellW = Math.floor(W / cols);
+            const cellH = Math.floor(H / rows);
+            const margin = 8;
+
+            const loaders = files.map(src => new Promise(resolve => {
+                const img = new Image();
+                img.src = src;
+                img.onload = () => resolve({ img, w: img.naturalWidth || 100, h: img.naturalHeight || 100 });
+                img.onerror = () => resolve({ img, w: 100, h: 100 });
+            }));
+
+            Promise.all(loaders).then(list => {
+                list.forEach(({ img, w, h }, i) => {
+                    const r = Math.floor(i / cols);
+                    const c = i % cols;
+                    const x0 = c * cellW;
+                    const y0 = r * cellH;
+
+                    const ar = h / w;
+                    let targetW = Math.min(cellW - margin * 2, cellH - margin * 2);
+                    targetW = Math.max(60, Math.floor(targetW * (0.7 + Math.random() * 0.2)));
+                    let targetH = Math.floor(targetW * ar);
+                    if (targetH > cellH - margin * 2) {
+                        targetH = cellH - margin * 2;
+                        targetW = Math.floor(targetH / ar);
+                    }
+
+                    const leftMin = x0 + margin;
+                    const topMin = y0 + margin;
+                    const leftMax = x0 + cellW - targetW - margin;
+                    const topMax = y0 + cellH - targetH - margin;
+                    const left = Math.floor(Math.random() * Math.max(1, leftMax - leftMin + 1)) + leftMin;
+                    const top = Math.floor(Math.random() * Math.max(1, topMax - topMin + 1)) + topMin;
+
+                    img.className = 'bg-gif';
+                    img.style.width = targetW + 'px';
+                    img.style.height = targetH + 'px';
+                    img.style.left = left + 'px';
+                    img.style.top = top + 'px';
+                    document.body.appendChild(img);
+                });
+            });
+        }
+
+        placeBackgroundGifs();
+        // --- 新增功能：随机插入横幅GIF（随机顺序，每张只出现一次） ---
+        function insertRandomBanners() {
+            // 1. 定义横幅GIF素材库（全部使用一遍）
+            const bannerSources = [
+                './海报图片/gifBanners/2BZTWAU2QQ5QLKYRTLGX4QUVA27RSPHN.gif',
+                './海报图片/gifBanners/3LLUYMQYNTKQPO4GWURRU6S4VLFW5LKZ.gif',
+                './海报图片/gifBanners/CIIR57K2FILWZQAYAXMOKEIA7L6HW4ED.gif',
+                './海报图片/gifBanners/H3QJWLBONVPFUBLXZW6VTH6TA6TARMBF.gif',
+                './海报图片/gifBanners/ONIBGK6KL2QFCH3GH5DE2ZVZJQEBGSBW.gif',
+                './海报图片/gifBanners/Z6JAZSUH7CC2MEEHG3RF53SMP52IUHOE.gif'
+            ];
+
+            // 2. Fisher–Yates 洗牌，确保随机且不重复
+            for (let i = bannerSources.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [bannerSources[i], bannerSources[j]] = [bannerSources[j], bannerSources[i]];
+            }
+
+            // 3. 执行插入到栅格中
+            const grid = document.getElementById('grid-container');
+            const totalToInsert = Math.min(6, bannerSources.length);
+            for (let i = 0; i < totalToInsert; i++) {
+                const img = document.createElement('img');
+                const src = bannerSources[i];
+                img.src = src;
+                img.className = 'banner-ad-item';
+                img.alt = 'Advertisement';
+                img.style.width = '100%';
+                img.style.height = 'auto';
+
+                const randomIndex = Math.floor(Math.random() * (grid.children.length + 1));
+                if (randomIndex >= grid.children.length) {
+                    grid.appendChild(img);
+                } else {
+                    grid.insertBefore(img, grid.children[randomIndex]);
+                }
+            }
+
+            // 4. 与卡片一致的圆角
+            document.querySelectorAll('.banner-ad-item').forEach(img => {
+                img.style.borderRadius = '4px';
+            });
+        }
+
+        // 调用一次以插入横幅
+        insertRandomBanners();
+
+        const entities = [
+            {"entity_type":2,"entity_content":{"image":{"key":"tos-cn-i-a9rns2rl98/4204a6cd7dd943c2b56cdb23e3f4739f.png","image_thumb":null,"image_ori":{"url":"https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/4204a6cd7dd943c2b56cdb23e3f4739f.png~tplv-a9rns2rl98-image.png?rcl=202512172026276FDEE6086B61232FBB57&rk3s=8e244e95&rrcfp=dafada99&x-expires=2082198387&x-signature=3QKX7IdhHpt9dPFTgkfxF%2BURL10%3D","format":"","width":698,"height":490},"image_raw":null,"preview_img":null,"identifier":"71257f60-db43-11f0-babd-3f11440fdc1e","resource_id":null}},"identifier":"71257f60-db43-11f0-babd-3f11440fdc1e","file_name_state":1,"file_parse_state":0},
+            {"entity_type":2,"entity_content":{"image":{"key":"tos-cn-i-a9rns2rl98/f269f4b7c3eb4b2abf7d6a2978c80a79.png","image_thumb":null,"image_ori":{"url":"https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/f269f4b7c3eb4b2abf7d6a2978c80a79.png~tplv-a9rns2rl98-image.png?rcl=202512172026276FDEE6086B61232FBB57&rk3s=8e244e95&rrcfp=dafada99&x-expires=2082198387&x-signature=QVyJRvOmrob7TbQQe4vnhK9irKM%3D","format":"","width":672,"height":512},"image_raw":null,"preview_img":null,"identifier":"7709d431-db43-11f0-babd-3f11440fdc1e","resource_id":null}},"identifier":"7709d431-db43-11f0-babd-3f11440fdc1e","file_name_state":1,"file_parse_state":0},
+            {"entity_type":2,"entity_content":{"image":{"key":"tos-cn-i-a9rns2rl98/5a1c4d834d404095a9e409d21ecbcbfd.png","image_thumb":null,"image_ori":{"url":"https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/5a1c4d834d404095a9e409d21ecbcbfd.png~tplv-a9rns2rl98-image.png?rcl=202512172026276FDEE6086B61232FBB57&rk3s=8e244e95&rrcfp=dafada99&x-expires=2082198387&x-signature=EuCtkJQhT6HJmJl4qID5cMOFgrU%3D","format":"","width":668,"height":716},"image_raw":null,"preview_img":null,"identifier":"7daae951-db43-11f0-babd-3f11440fdc1e","resource_id":null}},"identifier":"7daae951-db43-11f0-babd-3f11440fdc1e","file_name_state":1,"file_parse_state":0},
+            {"entity_type":2,"entity_content":{"image":{"key":"tos-cn-i-a9rns2rl98/d086130439ec4989a08e52efc8e5ba99.png","image_thumb":null,"image_ori":{"url":"https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/d086130439ec4989a08e52efc8e5ba99.png~tplv-a9rns2rl98-image.png?rcl=202512172026276FDEE6086B61232FBB57&rk3s=8e244e95&rrcfp=dafada99&x-expires=2082198387&x-signature=Xy2RrVv0Jnfk5MRTyKiTinv2jQQ%3D","format":"","width":700,"height":956},"image_raw":null,"preview_img":null,"identifier":"855705d1-db43-11f0-babd-3f11440fdc1e","resource_id":null}},"identifier":"855705d1-db43-11f0-babd-3f11440fdc1e","file_name_state":1,"file_parse_state":0},
+            {"entity_type":2,"entity_content":{"image":{"key":"tos-cn-i-a9rns2rl98/3684b34e3d1348239381f792bfd81f29.png","image_thumb":null,"image_ori":{"url":"https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/3684b34e3d1348239381f792bfd81f29.png~tplv-a9rns2rl98-image.png?rcl=202512172026276FDEE6086B61232FBB57&rk3s=8e244e95&rrcfp=dafada99&x-expires=2082198387&x-signature=PI05h3dFsGH1CsAieXIj%2FT9Cuc8%3D","format":"","width":694,"height":1150},"image_raw":null,"preview_img":null,"identifier":"8bc80a41-db43-11f0-babd-3f11440fdc1e","resource_id":null}},"identifier":"8bc80a41-db43-11f0-babd-3f11440fdc1e","file_name_state":1,"file_parse_state":0},
+            {"entity_type":1,"entity_content":{"file":{"file_name":"瀑布流广告页.html","key":"tos-cn-i-ik7evvg4ik/d442e7420d7340e797cd688461fcd5ea.html","size":17809,"file_type":1,"resource_id":null}},"identifier":"8fcb1bf0-db43-11f0-babd-3f11440fdc1e","file_name_state":1,"file_parse_state":1}
+        ];
+
+        const deleteIds = new Set([
+            "71257f60-db43-11f0-babd-3f11440fdc1e",
+            "7709d431-db43-11f0-babd-3f11440fdc1e",
+            "7daae951-db43-11f0-babd-3f11440fdc1e",
+            "855705d1-db43-11f0-babd-3f11440fdc1e",
+            "8bc80a41-db43-11f0-babd-3f11440fdc1e"
+        ]);
+
+        const filteredEntities = entities.filter(item => !deleteIds.has(item.identifier));
+        console.log("删除后剩余实体数量：", filteredEntities.length);
+        console.log("剩余实体：", filteredEntities);
+    </script>
+</body>
+</html>

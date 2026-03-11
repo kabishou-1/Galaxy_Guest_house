@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发送邮件 - Compose Mail | Galaxy Guest House</title>
+    <style>
+        /* ============================================================
+           1. 全局背景修改：与银河宾馆一致
+           ============================================================ */
+        body {
+            /* 银河宾馆标志性背景色 */
+            background-color: #EBC5EA; 
+            /* 去掉原本复杂的网格背景，改用简单的复古网页质感 */
+            background-image: none;
+            
+            font-family: "Times New Roman", "SimSun", "宋体", serif;
+            margin: 0;
+            padding: 20px 0;
+            color: #333;
+            text-align: center; /* 让外层元素居中 */
+        }
+
+        /* 顶部品牌标识 (新增，为了让它看起来属于银河宾馆) */
+        .brand-header {
+            margin-bottom: 20px;
+        }
+
+        /* ============================================================
+           2. 邮件窗口容器：保持布局不变，仅微调边框风格
+           ============================================================ */
+        #app {
+            width: 800px;
+            margin: 0 auto; /* 保持居中 */
+            margin-top: 100px;
+            text-align: left; /* 内部文字恢复左对齐 */
+            
+            /* 窗口背景色 */
+            background-color: whitesmoke;
+            
+            /* 边框改为银河宾馆常用的 3D 风格 */
+            border: 2px solid #800080; /* 紫色边框 */
+            border-top-color: #fff;
+            border-left-color: #fff;
+            border-right-color: #400040;
+            border-bottom-color: #400040;
+            
+            /* 阴影保持，颜色微调为紫色系 */
+            box-shadow: 8px 8px 0 rgba(80, 0, 80, 0.3); 
+            position: relative;
+        }
+
+        /* ============================================================
+           3. 窗口标题栏：改为银河宾馆主题色 (紫渐变)
+           ============================================================ */
+        .header-bar {
+            background-color: #000080;
+            color: #fff;
+            padding: 5px 10px;
+            font-weight: bold;
+            /* 标题栏下划线 */
+            border-bottom: 2px ridge #EBC5EA;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: Arial, sans-serif; /* 标题栏保持无衬线，像软件界面 */
+            letter-spacing: 1px;
+        }
+
+        .window-controls span {
+            border: 1px outset #fff;
+            padding: 0 6px;
+            margin-left: 2px;
+            cursor: pointer;
+            font-family: sans-serif;
+            background: #c0c0c0; /* Windows 98 灰色按钮 */
+            color: #000;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .window-controls span:active {
+            border-style: inset;
+        }
+
+        .content-area {
+            padding: 12px 20px;
+            background: #fff;
+            min-height: 400px;
+        }
+
+        /* ============================================================
+           4. 表单样式：保持原逻辑，微调颜色
+           ============================================================ */
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group label {
+            width: 120px;
+            font-weight: bold;
+            color: #800080; /* 改为紫色 */
+            text-align: right;
+            padding-right: 10px;
+            font-size: 14px;
+        }
+
+        .form-input {
+            flex: 1;
+            padding: 5px;
+            /* 输入框边框 */
+            border: 2px inset #EBC5EA; 
+            background-color: #fff;
+            font-family: "Courier New", monospace; /* 保持打字机字体 */
+            font-size: 14px;
+            color: #000;
+        }
+
+        .form-input[readonly] {
+            background-color: #f0f0f0;
+            color: #555;
+            cursor: not-allowed;
+        }
+
+        textarea.form-input {
+            height: 200px;
+            resize: vertical;
+            border-color: #999; /* 文本域边框稍微深一点 */
+        }
+
+        /* ============================================================
+           5. 按钮样式：保持红色水晶质感，微调匹配度
+           ============================================================ */
+        .action-bar {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px dotted #800080; /* 紫色虚线 */
+        }
+
+        .send-btn {
+            /* 保持你原本喜欢的红色水晶按钮，这很复古 */
+            background: linear-gradient(to bottom, #ffcccc 0%, #f00 50%, #c00 100%);
+            border: 3px outset #ffcccc;
+            color: #fff;
+            font-weight: bold;
+            padding: 8px 40px;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #000;
+            font-size: 16px;
+            font-family: "Times New Roman", serif;
+        }
+
+        .send-btn:active {
+            border: 3px inset #ffcccc;
+            background: #c00;
+        }
+
+        .reset-btn {
+            background: linear-gradient(to bottom, #fff 0%, #e5e5e5 50%, #dcdcdc 51%, #fff 100%);
+            border: 3px outset #fff;
+            padding: 8px 20px;
+            cursor: pointer;
+            margin-right: 10px;
+            color: #000;
+            font-family: "Times New Roman", serif;
+        }
+
+        .reset-btn:active {
+            border: 3px inset #fff;
+        }
+
+        /* ============================================================
+           6. 底部状态栏与 Toast
+           ============================================================ */
+        footer {
+            background-color: #c0c0c0; /* 经典灰 */
+            border-top: 1px solid #808080;
+            padding: 5px;
+            text-align: center;
+            font-size: 12px;
+            font-family: Arial, sans-serif;
+            color: #000;
+        }
+
+        /* Toast 样式完全保留，只微调边框颜色 */
+        #toast-container {
+            position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .retro-toast {
+            width: 300px; padding: 10px; 
+            border: 2px outset #fff;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2); /* 这里的阴影稍微硬一点 */
+            font-family: "Arial", sans-serif;
+            font-size: 12px;
+            display: none; animation: slideIn 0.3s;
+            text-align: left;
+        }
+        .toast-success { background-color: #008000; color: #fff; }
+        .toast-system { background-color: #FFFFE0; color: #000; border: 2px solid #000; }
+        .toast-title { font-weight: bold; margin-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.5); padding-bottom: 2px; }
+        .toast-system .toast-title { border-bottom: 1px solid #000; color: red; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    
+
+    <div id="app">
+        <div class="header-bar">
+            <span>✉ New Message - Galaxy Webmail Express</span>
+            <div class="window-controls"><span>_</span><span>[]</span><span onclick="history.back()">X</span></div>
+        </div>
+
+        <div class="content-area">
+
+            <form id="emailForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>To (收件人):</label>
+                    <input type="text" class="form-input" value="galaxyguesthouse@hongkong.com" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label style="white-space: nowrap;">From (您的邮箱):</label>
+                    <input type="text" id="senderEmail" class="form-input" placeholder="name@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Subject (主题):</label>
+                    <input type="text" id="subjectInput" class="form-input" value="Booking Inquiry / Other">
+                </div>
+
+                <div class="form-group" style="align-items: flex-start;">
+                    <label style="margin-top:5px;">Message (正文):</label>
+                    <textarea id="messageContent" class="form-input"></textarea>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="reset-btn" onclick="document.getElementById('emailForm').reset()">Reset</button>
+                    <button type="button" class="send-btn" onclick="handleSend()">SEND (发送)</button>
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            Server Status: <span style="color:green; font-weight:bold;">ONLINE</span> | Port: 25 | GalaxyNet™
+        </footer>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // 关键词列表
+        const KEYWORDS = ["admin", "管理员", "权限", "后台"];
+
+        function handleSend() {
+            const emailInput = document.getElementById('senderEmail').value;
+            const messageInput = document.getElementById('messageContent').value;
+            const subjectInput = document.getElementById('subjectInput').value;
+            const emailRegex = /.+@.+/;
+            if (!emailRegex.test(emailInput)) {
+                alert("Error: Invalid Email Address!\nFormat must be: user@domain\n(错误：请输入有效的邮箱地址)");
+                return;
+            }
+            if (messageInput.trim() === "") {
+                alert("Error: Message cannot be empty.");
+                return;
+            }
+            const hasKeyword = KEYWORDS.some(keyword => messageInput.includes(keyword) || subjectInput.includes(keyword));
+            showToast("System Notification", "Message Sent Successfully!<br>邮件已发送成功！", "success");
+            document.getElementById('emailForm').reset();
+            if (hasKeyword) {
+                setTimeout(() => {
+                    showToast(
+                        "[Auto-Reply] SERVER",
+                        "<strong>[自动回复] 权限申请已驳回</strong><br><br><span style='font-family:monospace; background:#eee; padding:2px;'>TXJzTGF1X1Bhc3N3b3JkOlByb3ZlcmJzMTAyMg==</span>",
+                        "system",
+                        6000
+                    );
+                }, 1500);
+            }
+        }
+
+        function showToast(title, htmlContent, type, duration = 3000) {
+            const container = document.getElementById('toast-container');
+            
+            // 创建 Toast 元素
+            const toast = document.createElement('div');
+            toast.className = `retro-toast toast-${type}`;
+            toast.style.display = 'block';
+            
+            toast.innerHTML = `
+                <div class="toast-title">${title}</div>
+                <div class="toast-body">${htmlContent}</div>
+            `;
+
+            container.appendChild(toast);
+
+            // 自动移除
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 500);
+            }, duration);
+        }
+    </script>
+</body>
+</html>

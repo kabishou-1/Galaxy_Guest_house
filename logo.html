@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxy Guest House Name Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        .card-container {
+            width: 550px;
+            height: 320px;
+            background-color: #fff;
+            /* 模拟纸张微微泛黄和噪点 */
+            background-image: 
+                linear-gradient(to bottom right, #fffdf5, #fffcf0),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            border: 1px solid #ddd;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            padding: 25px 30px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 左侧 Logo 区域 - 调整大小以适应新图形 */
+        .logo-section {
+            width: 130px; /* 稍微加宽一点给行星留空间 */
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        /* SVG 样式 */
+        .jupiter-logo {
+            width: 110px;
+            height: 110px;
+        }
+
+        /* 右侧文字区域 */
+        .text-section {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .chinese-name {
+            font-family: "SimSun", "宋体", "Noto Serif TC", serif;
+            font-size: 26px;
+            letter-spacing: 4px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            color: #000;
+            transform: scale(1, 0.95); 
+        }
+
+        .english-name {
+            font-family: Impact, "Arial Black", "Arial Bold", Gadget, sans-serif;
+            font-size: 32px;
+            margin: 5px 0 20px 0;
+            color: #000;
+            line-height: 1;
+        }
+
+        .address-block {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #222;
+            font-weight: bold;
+            text-align: center;
+            border-top: 1px solid #000; 
+            padding-top: 10px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .contact-info {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="logo-section">
+            <svg class="jupiter-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <mask id="cutout">
+                        <rect x="0" y="0" width="100" height="100" fill="white"/>
+                        <circle cx="50" cy="50" r="30" fill="black"/>
+                    </mask>
+                </defs>
+
+                <g mask="url(#cutout)">
+                    <circle cx="50" cy="50" r="48" fill="white" stroke="black" stroke-width="3"/>
+                    <path d="M 5 35 Q 50 45 95 35" fill="none" stroke="black" stroke-width="2"/>
+                    <path d="M 3 42 Q 50 52 97 42" fill="none" stroke="black" stroke-width="1.5"/>
+                    <path d="M 2 50 Q 50 60 98 50" fill="none" stroke="black" stroke-width="2.5"/>
+                    <path d="M 3 58 Q 50 68 97 58" fill="none" stroke="black" stroke-width="1.5"/>
+                    <path d="M 5 65 Q 50 75 95 65" fill="none" stroke="black" stroke-width="2"/>
+                    <ellipse cx="70" cy="40" rx="5" ry="2" stroke="black" fill="none" stroke-width="1"/>
+                </g>
+
+                <circle cx="50" cy="50" r="28" fill="white" stroke="black" stroke-width="2"/>
+
+                <text x="50" y="45" font-family="Impact, 'Arial Black', 'Arial Bold', Gadget, sans-serif" font-size="28" text-anchor="middle" fill="black">HK</text>
+
+                <g transform="translate(32, 52) scale(0.8)">
+                    <rect x="2" y="5" width="4" height="15" fill="black"/>
+                    <rect x="38" y="8" width="4" height="12" fill="black"/>
+                    <rect x="2" y="12" width="40" height="6" fill="none" stroke="black" stroke-width="2"/>
+                    <circle cx="10" cy="10" r="3" fill="black"/>
+                    <path d="M 6 12 L 42 12" stroke="black" stroke-width="2"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="text-section">
+            <div class="chinese-name">銀 河 賓 館</div>
+            <div class="english-name">Galaxy Guest House</div>
+            
+            <div class="address-block">
+                香港油尖旺区尖沙咀彌敦道45A號環球大廈C座17樓<br>
+                <span style="font-family: 'Times New Roman', serif; text-transform: uppercase; font-size: 11px;">
+                    17/F, BLOCK C, GLOBAL MANSIONS,<br> 
+                    45A NATHAN ROAD, TSIM SHA TSUI, KLN, H.K.
+                </span>
+            </div>
+
+            <div class="contact-info">
+                <span>電話TEL: (852) 2345 6789</span>
+                <span>圖文傳真FAX: (852) 2345 6780</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
